@@ -93,5 +93,70 @@ void main() {
         throwsA(isA<AuthCredentialsException>()),
       );
     });
+
+    test('reads the token nested under data', () async {
+      final client = _flowClient(
+        callback: (_) => _json({
+          'data': {'access_token': 'nested'},
+        }),
+      );
+
+      final token = await SiapSsoAuthenticator(client: client)
+          .login(_credentials);
+
+      expect(token, 'nested');
+    });
+
+    test('throws SsoFlowException when login returns a server error', () async {
+      final client = _flowClient(login: (_) => _json({}, 500));
+
+      await expectLater(
+        SiapSsoAuthenticator(client: client).login(_credentials),
+        throwsA(isA<SsoFlowException>().having((e) => e.step, 'step', 3)),
+      );
+    });
+
+    test('throws SsoFlowException when the callback fails', () async {
+      final client = _flowClient(callback: (_) => _json({}, 500));
+
+      await expectLater(
+        SiapSsoAuthenticator(client: client).login(_credentials),
+        throwsA(isA<SsoFlowException>().having((e) => e.step, 'step', 5)),
+      );
+    });
+
+    test(
+      'throws SsoFlowException when the callback body is not JSON',
+      () async {
+        final client = _flowClient(callback: (_) => http.Response('nope', 200));
+
+        await expectLater(
+          SiapSsoAuthenticator(client: client).login(_credentials),
+          throwsA(isA<SsoFlowException>().having((e) => e.step, 'step', 5)),
+        );
+      },
+    );
+  });
+}
+
+MockClient _flowClient({
+  http.Response Function(http.Request)? login,
+  http.Response Function(http.Request)? callback,
+}) {
+  return MockClient((request) async {
+    final url = request.url.toString();
+    if (url.endsWith('/auth/login') && request.method == 'GET') {
+      return http.Response('"$_ssoUrl"', 200);
+    }
+    if (url == _ssoUrl) {
+      return http.Response('<meta name="csrf-token" content="c">', 200);
+    }
+    if (request.method == 'POST') {
+      return login?.call(request) ??
+          _json({
+            'data': {'redirect_uri': 'https://monev.example/cb?code=x'},
+          });
+    }
+    return callback!(request);
   });
 }

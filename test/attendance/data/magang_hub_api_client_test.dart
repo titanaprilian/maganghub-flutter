@@ -9,8 +9,8 @@ import 'package:mocktail/mocktail.dart';
 class _MockAuthenticator extends Mock implements SiapAuthenticator;
 
 const _credentials = SiapCredentials(username: 'user', password: 'pw');
-const _content = AttendanceLogContent(
-  activityLog: 'act',
+AttendanceLogContent _buildContent(String text) => AttendanceLogContent(
+  activityLog: text,
   lessonLearned: 'les',
   obstacles: 'obs',
 );
@@ -51,7 +51,7 @@ void main() {
     }),
     authenticator: authenticator,
     credentialStore: store,
-    logContent: (_) => _content,
+    logContent: (_) => _buildContent('act'),
   );
 
   group('auth', () {
@@ -243,6 +243,50 @@ void main() {
 
       final body = jsonDecode(requests.last.body) as Map<String, dynamic>;
       expect([body['latitude'], body['longitude']], [1, 2]);
+    });
+  });
+
+  group('malformed responses', () {
+    test('non-list data yields no rows', () async {
+      final client = build((_) => _json({'data': 'oops'}));
+
+      final record = await client.fetchTodayStatus(now: _now);
+
+      expect(record.status, AttendanceStatus.notCheckedIn);
+    });
+
+    test('non-object body throws MagangHubApiException', () async {
+      final client = build((_) => _json(<Object>[]));
+
+      await expectLater(
+        client.fetchProfile(),
+        throwsA(isA<MagangHubApiException>()),
+      );
+    });
+
+    test('non-2xx read throws with the status code', () async {
+      final client = build((_) => _json({}, 500));
+
+      await expectLater(
+        client.fetchProfile(),
+        throwsA(
+          isA<MagangHubApiException>().having(
+            (e) => e.statusCode,
+            'statusCode',
+            500,
+          ),
+        ),
+      );
+    });
+
+    test('missing coordinates throw before any POST', () async {
+      final client = build((_) => _json({'data': <String, Object>{}}));
+
+      await expectLater(
+        client.submitCheckIn(now: _now),
+        throwsA(isA<MagangHubApiException>()),
+      );
+      expect(requests.where((r) => r.method == 'POST'), isEmpty);
     });
   });
 

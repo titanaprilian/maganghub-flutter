@@ -18,6 +18,7 @@ dependencies:
   http: ^1.6.0
   intl: ^0.20.2
   material_ui: ^1.12.0
+  meta: ^1.19.0
   workmanager: ^0.10.10
 
 dev_dependencies:
