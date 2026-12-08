@@ -7,18 +7,33 @@ final class AttendanceState {
   const new({
     this.viewStatus = AttendanceViewStatus.initial,
     this.record = const AttendanceRecord(status: AttendanceStatus.unknown),
+    this.scheduleConfig = const ScheduleConfig(),
+    this.nextLogbookEntry,
+    this.recentHistory = const [],
   });
 
   final AttendanceViewStatus viewStatus;
   final AttendanceRecord record;
+  final ScheduleConfig scheduleConfig;
+  final LogbookEntry? nextLogbookEntry;
+  final List<CheckRunLogEntry> recentHistory;
 
   AttendanceState copyWith({
     AttendanceViewStatus? viewStatus,
     AttendanceRecord? record,
+    ScheduleConfig? scheduleConfig,
+    LogbookEntry? nextLogbookEntry,
+    bool clearNextLogbookEntry = false,
+    List<CheckRunLogEntry>? recentHistory,
   }) {
     return AttendanceState(
       viewStatus: viewStatus ?? this.viewStatus,
       record: record ?? this.record,
+      scheduleConfig: scheduleConfig ?? this.scheduleConfig,
+      nextLogbookEntry: clearNextLogbookEntry
+          ? null
+          : (nextLogbookEntry ?? this.nextLogbookEntry),
+      recentHistory: recentHistory ?? this.recentHistory,
     );
   }
 
@@ -27,8 +42,17 @@ final class AttendanceState {
       identical(this, other) ||
       other is AttendanceState &&
           other.viewStatus == viewStatus &&
-          other.record == record;
+          other.record == record &&
+          other.scheduleConfig == scheduleConfig &&
+          other.nextLogbookEntry == nextLogbookEntry &&
+          listEquals(other.recentHistory, recentHistory);
 
   @override
-  int get hashCode => Object.hash(viewStatus, record);
+  int get hashCode => Object.hash(
+    viewStatus,
+    record,
+    scheduleConfig,
+    nextLogbookEntry,
+    Object.hashAll(recentHistory),
+  );
 }

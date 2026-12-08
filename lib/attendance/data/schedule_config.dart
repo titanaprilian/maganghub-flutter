@@ -6,6 +6,13 @@ final class ClockTime implements Comparable<ClockTime> {
     : assert(hour >= 0 && hour <= 23, 'hour must be 0..23'),
       assert(minute >= 0 && minute <= 59, 'minute must be 0..59');
 
+  factory fromJson(Map<String, dynamic> json) {
+    return ClockTime(
+      hour: (json['hour'] as num?)?.toInt() ?? 0,
+      minute: (json['minute'] as num?)?.toInt() ?? 0,
+    );
+  }
+
   final int hour;
   final int minute;
 
@@ -13,6 +20,8 @@ final class ClockTime implements Comparable<ClockTime> {
 
   String format() =>
       '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+
+  Map<String, Object?> toJson() => {'hour': hour, 'minute': minute};
 
   bool operator <(ClockTime other) => totalMinutes < other.totalMinutes;
   bool operator >=(ClockTime other) => totalMinutes >= other.totalMinutes;
@@ -38,7 +47,34 @@ final class ScheduleConfig {
     this.autoAbsentDeadline = const ClockTime(hour: 23, minute: 30),
     this.offDays = const {DateTime.saturday, DateTime.sunday},
     this.checkNationalHolidays = true,
+    this.batteryHelperDismissed = false,
   }) : assert(reminderIntervalMinutes > 0, 'interval must be positive');
+
+  factory fromJson(Map<String, dynamic> json) {
+    final reminderJson = json['reminder_start_time'];
+    final deadlineJson = json['auto_absent_deadline'];
+    final rawOffDays = json['off_days'];
+    final offDays = rawOffDays is List
+        ? Set<int>.unmodifiable(
+            rawOffDays.whereType<num>().map((day) => day.toInt()),
+          )
+        : const {DateTime.saturday, DateTime.sunday};
+    return ScheduleConfig(
+      enabled: json['enabled'] as bool? ?? true,
+      reminderStartTime: reminderJson is Map<String, dynamic>
+          ? ClockTime.fromJson(reminderJson)
+          : const ClockTime(hour: 16, minute: 0),
+      reminderIntervalMinutes:
+          (json['reminder_interval_minutes'] as num?)?.toInt() ?? 60,
+      autoAbsentDeadline: deadlineJson is Map<String, dynamic>
+          ? ClockTime.fromJson(deadlineJson)
+          : const ClockTime(hour: 23, minute: 30),
+      offDays: offDays,
+      checkNationalHolidays: json['check_national_holidays'] as bool? ?? true,
+      batteryHelperDismissed:
+          json['battery_helper_dismissed'] as bool? ?? false,
+    );
+  }
 
   final bool enabled;
   final ClockTime reminderStartTime;
@@ -46,6 +82,65 @@ final class ScheduleConfig {
   final ClockTime autoAbsentDeadline;
   final Set<int> offDays;
   final bool checkNationalHolidays;
+  final bool batteryHelperDismissed;
+
+  bool get isValidTimeWindow => reminderStartTime < autoAbsentDeadline;
+
+  ScheduleConfig copyWith({
+    bool? enabled,
+    ClockTime? reminderStartTime,
+    int? reminderIntervalMinutes,
+    ClockTime? autoAbsentDeadline,
+    Set<int>? offDays,
+    bool? checkNationalHolidays,
+    bool? batteryHelperDismissed,
+  }) {
+    return ScheduleConfig(
+      enabled: enabled ?? this.enabled,
+      reminderStartTime: reminderStartTime ?? this.reminderStartTime,
+      reminderIntervalMinutes:
+          reminderIntervalMinutes ?? this.reminderIntervalMinutes,
+      autoAbsentDeadline: autoAbsentDeadline ?? this.autoAbsentDeadline,
+      offDays: offDays != null ? Set<int>.unmodifiable(offDays) : this.offDays,
+      checkNationalHolidays:
+          checkNationalHolidays ?? this.checkNationalHolidays,
+      batteryHelperDismissed:
+          batteryHelperDismissed ?? this.batteryHelperDismissed,
+    );
+  }
+
+  Map<String, Object?> toJson() => {
+    'enabled': enabled,
+    'reminder_start_time': reminderStartTime.toJson(),
+    'reminder_interval_minutes': reminderIntervalMinutes,
+    'auto_absent_deadline': autoAbsentDeadline.toJson(),
+    'off_days': offDays.toList()..sort(),
+    'check_national_holidays': checkNationalHolidays,
+    'battery_helper_dismissed': batteryHelperDismissed,
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScheduleConfig &&
+          other.enabled == enabled &&
+          other.reminderStartTime == reminderStartTime &&
+          other.reminderIntervalMinutes == reminderIntervalMinutes &&
+          other.autoAbsentDeadline == autoAbsentDeadline &&
+          setEquals(other.offDays, offDays) &&
+          other.checkNationalHolidays == checkNationalHolidays &&
+          other.batteryHelperDismissed == batteryHelperDismissed;
+
+  @override
+  int get hashCode => Object.hash(
+    enabled,
+    reminderStartTime,
+    reminderIntervalMinutes,
+    autoAbsentDeadline,
+    Object.hashAll(offDays.toList()..sort()),
+    checkNationalHolidays,
+    batteryHelperDismissed,
+  );
 
   static const Map<String, int> _weekdayByName = {
     'monday': DateTime.monday,

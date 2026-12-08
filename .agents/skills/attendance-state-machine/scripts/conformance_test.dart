@@ -28,6 +28,7 @@ final class _ScriptedApiClient implements AttendanceApiClient {
   Future<AttendanceRecord> submitCheckIn({
     required DateTime now,
     LocationSnapshot? location,
+    AttendanceLogContent? logContent,
   }) {
     throw UnimplementedError();
   }

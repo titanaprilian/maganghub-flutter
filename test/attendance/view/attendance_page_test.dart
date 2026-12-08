@@ -84,5 +84,52 @@ void main() {
 
       expect(find.text('Error'), findsOneWidget);
     });
+
+    testWidgets('renders schedule, next logbook entry, and run history', (
+      tester,
+    ) async {
+      when(() => bloc.state).thenReturn(
+        AttendanceState(
+          viewStatus: AttendanceViewStatus.loaded,
+          record: AttendanceRecord(
+            status: AttendanceStatus.checkedIn,
+            checkedInAt: DateTime.utc(2026, 3, 2, 1, 5),
+          ),
+          scheduleConfig: const ScheduleConfig(
+            reminderStartTime: ClockTime(hour: 15, minute: 30),
+            autoAbsentDeadline: ClockTime(hour: 22, minute: 45),
+          ),
+          nextLogbookEntry: const LogbookEntry(
+            id: 'entry-1',
+            activityLog: 'Implemented dashboard cards',
+            lessonLearned: 'Bloc state composition',
+            obstacles: 'None',
+          ),
+          recentHistory: [
+            CheckRunLogEntry(
+              timestamp: DateTime.utc(2026, 3, 2, 9),
+              outcome: CheckRunOutcome.reminded,
+              message: 'Reminder sent',
+            ),
+          ],
+        ),
+      );
+
+      await tester.pumpApp(
+        BlocProvider<AttendanceBloc>.value(
+          value: bloc,
+          child: const AttendanceView(),
+        ),
+      );
+
+      expect(find.text('Checked in at 08:05 WIB'), findsOneWidget);
+      expect(
+        find.text('Reminders from 15:30 WIB, deadline 22:45 WIB'),
+        findsOneWidget,
+      );
+      expect(find.text('Implemented dashboard cards'), findsOneWidget);
+      expect(find.text('Reminded · 16:00 WIB'), findsOneWidget);
+      expect(find.text('Reminder sent'), findsOneWidget);
+    });
   });
 }

@@ -75,5 +75,321 @@
     "logoutTooltip": "Sign out",
     "@logoutTooltip": {
         "description": "Tooltip for the sign out button"
+    },
+    "navDashboardLabel": "Dashboard",
+    "@navDashboardLabel": {
+        "description": "Bottom navigation label for the Dashboard tab"
+    },
+    "navLogbookLabel": "Logbook",
+    "@navLogbookLabel": {
+        "description": "Bottom navigation label for the Logbook Pool tab"
+    },
+    "navSettingsLabel": "Settings",
+    "@navSettingsLabel": {
+        "description": "Bottom navigation label for the Settings tab"
+    },
+    "logbookPageTitle": "Logbook pool",
+    "@logbookPageTitle": {
+        "description": "AppBar title on the Logbook Pool page"
+    },
+    "logbookAddEntryButton": "Add entry",
+    "@logbookAddEntryButton": {
+        "description": "Button label to add a new logbook entry"
+    },
+    "logbookImportJsonButton": "Import JSON",
+    "@logbookImportJsonButton": {
+        "description": "Button label to open the JSON import sheet"
+    },
+    "logbookEmptyTitle": "No logbook entries yet",
+    "@logbookEmptyTitle": {
+        "description": "Empty state title when the logbook pool has no entries"
+    },
+    "logbookEmptyBody": "Add entries or import a logs_pool.json file to rotate daily logbook submissions.",
+    "@logbookEmptyBody": {
+        "description": "Empty state body explaining how to populate the logbook pool"
+    },
+    "logbookNextUpBadge": "Next up",
+    "@logbookNextUpBadge": {
+        "description": "Badge label on the next logbook entry in the rotation"
+    },
+    "logbookUsedCountLabel": "Used {count}x",
+    "@logbookUsedCountLabel": {
+        "description": "Label showing how many times a logbook entry has been used",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "logbookEditTooltip": "Edit entry",
+    "@logbookEditTooltip": {
+        "description": "Tooltip for editing a logbook entry"
+    },
+    "logbookDeleteTooltip": "Delete entry",
+    "@logbookDeleteTooltip": {
+        "description": "Tooltip for deleting a logbook entry"
+    },
+    "logbookAddDialogTitle": "Add logbook entry",
+    "@logbookAddDialogTitle": {
+        "description": "Title of the dialog for adding a logbook entry"
+    },
+    "logbookEditDialogTitle": "Edit logbook entry",
+    "@logbookEditDialogTitle": {
+        "description": "Title of the dialog for editing a logbook entry"
+    },
+    "logbookActivityLabel": "Activity log",
+    "@logbookActivityLabel": {
+        "description": "Field label for activity_log"
+    },
+    "logbookLessonLabel": "Lesson learned",
+    "@logbookLessonLabel": {
+        "description": "Field label for lesson_learned"
+    },
+    "logbookObstaclesLabel": "Obstacles",
+    "@logbookObstaclesLabel": {
+        "description": "Field label for obstacles"
+    },
+    "logbookFieldRequiredError": "This field is required.",
+    "@logbookFieldRequiredError": {
+        "description": "Validation error when a logbook form field is empty"
+    },
+    "logbookSaveButton": "Save entry",
+    "@logbookSaveButton": {
+        "description": "Save button label in logbook entry dialog"
+    },
+    "logbookCancelButton": "Cancel",
+    "@logbookCancelButton": {
+        "description": "Cancel button label in dialogs"
+    },
+    "logbookImportTitle": "Import logs_pool.json",
+    "@logbookImportTitle": {
+        "description": "Title of the logbook JSON import sheet"
+    },
+    "logbookImportPickFileButton": "Pick .json file",
+    "@logbookImportPickFileButton": {
+        "description": "Button label to pick a .json file from storage"
+    },
+    "logbookImportPasteLabel": "Paste JSON array",
+    "@logbookImportPasteLabel": {
+        "description": "Text field label for pasting JSON array"
+    },
+    "logbookImportModeAppend": "Append",
+    "@logbookImportModeAppend": {
+        "description": "Import mode option to append entries to existing pool"
+    },
+    "logbookImportModeReplace": "Replace pool",
+    "@logbookImportModeReplace": {
+        "description": "Import mode option to replace existing pool entries"
+    },
+    "logbookImportPreviewReady": "{count} entries ready to import",
+    "@logbookImportPreviewReady": {
+        "description": "Preview count of valid parsed logbook entries",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "logbookImportConfirmButton": "Import entries",
+    "@logbookImportConfirmButton": {
+        "description": "Confirm button label to execute JSON import"
+    },
+    "logbookImportSuccessBanner": "Imported {count} entries into the pool.",
+    "@logbookImportSuccessBanner": {
+        "description": "Banner shown after successfully importing entries",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "logbookLoadError": "Could not load logbook entries.",
+    "@logbookLoadError": {
+        "description": "Error message when loading logbook pool fails"
+    },
+    "logbookRetryButton": "Retry",
+    "@logbookRetryButton": {
+        "description": "Retry button label"
+    },
+    "settingsPageTitle": "Settings",
+    "@settingsPageTitle": {
+        "description": "AppBar title on the Settings page"
+    },
+    "settingsAutoAbsentTitle": "Background auto-absent",
+    "@settingsAutoAbsentTitle": {
+        "description": "Title of the master background auto-absent toggle"
+    },
+    "settingsAutoAbsentSubtitle": "Send hourly reminders and submit before the daily deadline.",
+    "@settingsAutoAbsentSubtitle": {
+        "description": "Subtitle explaining background auto-absent behavior"
+    },
+    "settingsScheduleSectionTitle": "Schedule (WIB)",
+    "@settingsScheduleSectionTitle": {
+        "description": "Section title for reminder and deadline schedule settings"
+    },
+    "settingsReminderStartLabel": "Reminder start time",
+    "@settingsReminderStartLabel": {
+        "description": "Label for the reminderStartTime picker"
+    },
+    "settingsDeadlineLabel": "Auto-absent deadline",
+    "@settingsDeadlineLabel": {
+        "description": "Label for the autoAbsentDeadline picker"
+    },
+    "settingsInvalidTimeWindowError": "Reminder start time must be earlier than the auto-absent deadline.",
+    "@settingsInvalidTimeWindowError": {
+        "description": "Validation error when reminderStartTime >= autoAbsentDeadline"
+    },
+    "settingsOffDaysSectionTitle": "Weekly off-days",
+    "@settingsOffDaysSectionTitle": {
+        "description": "Section title for weekly off-day selector"
+    },
+    "settingsNationalHolidaysLabel": "Skip Indonesian national holidays",
+    "@settingsNationalHolidaysLabel": {
+        "description": "Toggle label for skipping Indonesian national holidays"
+    },
+    "settingsLocationSectionTitle": "Saved check-in location",
+    "@settingsLocationSectionTitle": {
+        "description": "Section title for saved check-in location editor"
+    },
+    "settingsLocationLabel": "Location label",
+    "@settingsLocationLabel": {
+        "description": "Input label for saved location name"
+    },
+    "settingsLatitudeLabel": "Latitude",
+    "@settingsLatitudeLabel": {
+        "description": "Input label for latitude"
+    },
+    "settingsLongitudeLabel": "Longitude",
+    "@settingsLongitudeLabel": {
+        "description": "Input label for longitude"
+    },
+    "settingsSaveLocationButton": "Save location",
+    "@settingsSaveLocationButton": {
+        "description": "Button label to save edited location coordinates"
+    },
+    "settingsResetLocationButton": "Reset to company location",
+    "@settingsResetLocationButton": {
+        "description": "Button label to reset location from /users/me profile"
+    },
+    "settingsInvalidCoordinatesError": "Enter valid numeric latitude and longitude.",
+    "@settingsInvalidCoordinatesError": {
+        "description": "Validation error when latitude or longitude is invalid"
+    },
+    "settingsBatteryCardTitle": "Keep background checks reliable",
+    "@settingsBatteryCardTitle": {
+        "description": "Title of the OEM battery optimization helper card"
+    },
+    "settingsBatteryCardBody": "Xiaomi, Samsung, and Oppo devices may pause background tasks. Disable battery optimization for Auto Attendance.",
+    "@settingsBatteryCardBody": {
+        "description": "Body of the OEM battery optimization helper card"
+    },
+    "settingsBatteryOpenButton": "Open battery settings",
+    "@settingsBatteryOpenButton": {
+        "description": "Button label to open Android battery optimization settings"
+    },
+    "settingsBatteryDismissButton": "Dismiss",
+    "@settingsBatteryDismissButton": {
+        "description": "Button label to dismiss the battery helper card"
+    },
+    "settingsAccountSectionTitle": "Account",
+    "@settingsAccountSectionTitle": {
+        "description": "Section title for account actions on Settings page"
+    },
+    "settingsLogoutButton": "Sign out",
+    "@settingsLogoutButton": {
+        "description": "Button label to sign out on Settings page"
+    },
+    "settingsSavedFeedback": "Settings saved.",
+    "@settingsSavedFeedback": {
+        "description": "Feedback message when settings are saved"
+    },
+    "settingsLocationResetFeedback": "Reset to company location.",
+    "@settingsLocationResetFeedback": {
+        "description": "Feedback message when location is reset to company profile"
+    },
+    "dashboardTodayTitle": "Today",
+    "@dashboardTodayTitle": {
+        "description": "Title of the Today status card on the Dashboard"
+    },
+    "dashboardCheckedInAt": "Checked in at {time} WIB",
+    "@dashboardCheckedInAt": {
+        "description": "Status text showing check-in time in WIB",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "dashboardNotCheckedIn": "Not checked in yet",
+    "@dashboardNotCheckedIn": {
+        "description": "Status text when user has not checked in today"
+    },
+    "dashboardCheckingStatus": "Checking today's attendance...",
+    "@dashboardCheckingStatus": {
+        "description": "Loading text while fetching today's attendance"
+    },
+    "dashboardCheckFailed": "Could not load today's attendance.",
+    "@dashboardCheckFailed": {
+        "description": "Detail text shown when fetching today's attendance fails"
+    },
+    "dashboardCheckNowButton": "Check status now",
+    "@dashboardCheckNowButton": {
+        "description": "Button label to refresh today's attendance status"
+    },
+    "dashboardNextScheduleTitle": "Schedule",
+    "@dashboardNextScheduleTitle": {
+        "description": "Title of the next scheduled reminder/deadline card"
+    },
+    "dashboardNextScheduleSummary": "Reminders from {start} WIB, deadline {deadline} WIB",
+    "@dashboardNextScheduleSummary": {
+        "description": "Summary of configured reminder start and deadline times",
+        "placeholders": {
+            "start": {
+                "type": "String"
+            },
+            "deadline": {
+                "type": "String"
+            }
+        }
+    },
+    "dashboardAutomationPaused": "Background auto-absent is paused",
+    "@dashboardAutomationPaused": {
+        "description": "Status shown when background auto-absent is disabled"
+    },
+    "dashboardNextLogbookTitle": "Next logbook entry",
+    "@dashboardNextLogbookTitle": {
+        "description": "Title of the next logbook entry preview card"
+    },
+    "dashboardNoLogbookEntry": "No logbook entries in pool. Add entries in the Logbook tab.",
+    "@dashboardNoLogbookEntry": {
+        "description": "Message shown when there is no next logbook entry"
+    },
+    "dashboardRunHistoryTitle": "Recent background runs",
+    "@dashboardRunHistoryTitle": {
+        "description": "Title of the recent background run log card"
+    },
+    "dashboardNoRunHistory": "No background runs recorded today.",
+    "@dashboardNoRunHistory": {
+        "description": "Empty state text when no background runs exist for today"
+    },
+    "dashboardOutcomeSkipped": "Skipped",
+    "@dashboardOutcomeSkipped": {
+        "description": "Badge label for skipped background run"
+    },
+    "dashboardOutcomeReminded": "Reminded",
+    "@dashboardOutcomeReminded": {
+        "description": "Badge label for reminded background run"
+    },
+    "dashboardOutcomeSubmitted": "Submitted",
+    "@dashboardOutcomeSubmitted": {
+        "description": "Badge label for submitted background run"
+    },
+    "dashboardOutcomeDryRun": "Dry run",
+    "@dashboardOutcomeDryRun": {
+        "description": "Badge label for dry-run background run"
+    },
+    "dashboardOutcomeError": "Error",
+    "@dashboardOutcomeError": {
+        "description": "Badge label for failed background run"
     }
 }

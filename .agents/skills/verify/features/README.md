@@ -37,3 +37,4 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 
 - [Attendance status screen](./attendance-status.md) covers launching the `development` flavor and loading status from the fake repository.
 - [Background attendance worker](./background-check.md) covers `workmanager` dispatcher dependency assembly and `AttendanceService` invocation.
+- [Logbook pool and settings](./logbook-and-settings.md) covers first-launch login, logbook pool CRUD and JSON import, and schedule settings updates.
