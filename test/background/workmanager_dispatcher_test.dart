@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:auto_attendance/background/workmanager_dispatcher.dart';
@@ -35,9 +36,9 @@ void main() {
 
   group('workmanager_dispatcher', () {
     test(
-      'buildBackgroundAttendanceService wires fake implementations',
+      'buildBackgroundAttendanceService wires fake implementations for dev',
       () async {
-        final service = buildBackgroundAttendanceService();
+        final service = await buildBackgroundAttendanceService();
 
         expect(service.clock, isA<FakeClock>());
         expect(service.apiClient, isA<FakeAttendanceApiClient>());
@@ -46,5 +47,73 @@ void main() {
         expect(await service.runScheduledCheck(), isTrue);
       },
     );
+
+    test(
+      'buildBackgroundAttendanceService wires staging and production flavors',
+      () async {
+        final tempDir = await Directory.systemTemp.createTemp('flavor_test_');
+        addTearDown(() => tempDir.delete(recursive: true));
+
+        final staging = await buildBackgroundAttendanceService(
+          flavorName: 'staging',
+          supportDirectory: tempDir,
+        );
+        expect(staging.clock, isA<SystemClock>());
+        expect(staging.apiClient, isA<DryRunAttendanceApiClient>());
+        expect(staging.locationProvider, isA<SavedLocationProvider>());
+        expect(staging.notifier, isA<LocalAttendanceNotifier>());
+
+        final production = await buildBackgroundAttendanceService(
+          flavorName: 'production',
+          supportDirectory: tempDir,
+        );
+        expect(production.clock, isA<SystemClock>());
+        expect(production.apiClient, isA<MagangHubApiClient>());
+        expect(production.locationProvider, isA<SavedLocationProvider>());
+        expect(production.notifier, isA<LocalAttendanceNotifier>());
+      },
+    );
+
+    test(
+      'buildBackgroundAttendanceService resolves support dir via path_provider',
+      () async {
+        final tempDir = await Directory.systemTemp.createTemp('pp_test_');
+        addTearDown(() => tempDir.delete(recursive: true));
+
+        const channel = MethodChannel('plugins.flutter.io/path_provider');
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (call) async => tempDir.path);
+        addTearDown(
+          () => TestDefaultBinaryMessengerBinding
+              .instance
+              .defaultBinaryMessenger
+              .setMockMethodCallHandler(channel, null),
+        );
+
+        final staging = await buildBackgroundAttendanceService(
+          flavorName: 'staging',
+        );
+        expect(staging.apiClient, isA<DryRunAttendanceApiClient>());
+      },
+    );
+
+    test('buildAttendanceRepositoryForFlavor wires each flavor', () {
+      expect(
+        buildAttendanceRepositoryForFlavor(AppFlavor.development),
+        isA<AttendanceRepository>(),
+      );
+      expect(
+        buildAttendanceRepositoryForFlavor(AppFlavor.staging),
+        isA<AttendanceRepository>(),
+      );
+      expect(
+        buildAttendanceRepositoryForFlavor(AppFlavor.production),
+        isA<AttendanceRepository>(),
+      );
+      expect(
+        fallbackLogContent(DateTime.utc(2026)),
+        isA<AttendanceLogContent>(),
+      );
+    });
   });
 }
