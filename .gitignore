@@ -113,3 +113,6 @@ app.*.map.json
 
 # Generated l10n files
 lib/l10n/gen/
+
+# Patrol generated test bundle
+patrol_test/test_bundle.dart
