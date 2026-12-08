@@ -15,5 +15,65 @@
     "attendanceErrorStatus": "Error",
     "@attendanceErrorStatus": {
         "description": "Status label shown when loading attendance status fails"
+    },
+    "authCheckingStatus": "Checking SIAPkerja session...",
+    "@authCheckingStatus": {
+        "description": "Loading label shown while checking stored authentication session"
+    },
+    "loginTitle": "Sign in to SIAPkerja",
+    "@loginTitle": {
+        "description": "Heading on the SIAPkerja login screen"
+    },
+    "loginSubtitle": "Connect your Kemnaker account to sync your internship profile and auto-attendance schedule.",
+    "@loginSubtitle": {
+        "description": "Subtitle explaining why SIAPkerja sign-in is required"
+    },
+    "loginUsernameLabel": "SIAPkerja email or username",
+    "@loginUsernameLabel": {
+        "description": "Input label for SIAPkerja email or username"
+    },
+    "loginUsernameEmptyError": "Enter your SIAPkerja email or username.",
+    "@loginUsernameEmptyError": {
+        "description": "Validation error when username is empty"
+    },
+    "loginPasswordLabel": "Password",
+    "@loginPasswordLabel": {
+        "description": "Input label for SIAPkerja password"
+    },
+    "loginPasswordEmptyError": "Enter your SIAPkerja password.",
+    "@loginPasswordEmptyError": {
+        "description": "Validation error when password is empty"
+    },
+    "loginShowPasswordTooltip": "Show password",
+    "@loginShowPasswordTooltip": {
+        "description": "Tooltip for revealing password text"
+    },
+    "loginHidePasswordTooltip": "Hide password",
+    "@loginHidePasswordTooltip": {
+        "description": "Tooltip for obscuring password text"
+    },
+    "loginPrivacyNote": "Your credentials are stored encrypted on this device in Android Keystore and sent only to Kemnaker SIAPkerja SSO.",
+    "@loginPrivacyNote": {
+        "description": "Privacy note explaining local encrypted credential storage"
+    },
+    "loginSubmitButton": "Sign in",
+    "@loginSubmitButton": {
+        "description": "Primary submit button label on the login form"
+    },
+    "loginSubmittingButton": "Signing in...",
+    "@loginSubmittingButton": {
+        "description": "Submit button label while login request is in progress"
+    },
+    "loginReLoginBannerTitle": "Session expired",
+    "@loginReLoginBannerTitle": {
+        "description": "Title of the re-login banner when background auth fails"
+    },
+    "loginReLoginBannerFallback": "Your SIAPkerja session expired. Sign in again to resume auto-attendance.",
+    "@loginReLoginBannerFallback": {
+        "description": "Fallback message when session expired during background execution"
+    },
+    "logoutTooltip": "Sign out",
+    "@logoutTooltip": {
+        "description": "Tooltip for the sign out button"
     }
 }

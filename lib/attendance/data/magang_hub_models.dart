@@ -25,6 +25,23 @@ final class ParticipantProfile {
   final double? companyLongitude;
   final String companyAddress;
   final List<String> offDays;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ParticipantProfile &&
+          other.companyLatitude == companyLatitude &&
+          other.companyLongitude == companyLongitude &&
+          other.companyAddress == companyAddress &&
+          listEquals(other.offDays, offDays);
+
+  @override
+  int get hashCode => Object.hash(
+    companyLatitude,
+    companyLongitude,
+    companyAddress,
+    Object.hashAll(offDays),
+  );
 }
 
 @immutable

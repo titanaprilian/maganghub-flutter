@@ -2,9 +2,15 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_attendance/attendance/attendance.dart';
+import 'package:auto_attendance/auth/auth.dart';
+import 'package:auto_attendance/background/attendance_scheduler.dart';
 import 'package:auto_attendance/background/workmanager_dispatcher.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:workmanager/workmanager.dart';
+
+class _MockWorkmanager extends Mock implements Workmanager;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -113,6 +119,38 @@ void main() {
       expect(
         fallbackLogContent(DateTime.utc(2026)),
         isA<AttendanceLogContent>(),
+      );
+    });
+
+    test('buildAuthRepositoryForFlavor wires each flavor', () {
+      final tempDir = Directory.systemTemp.createTempSync('auth_wiring_test_');
+      addTearDown(() {
+        if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+      });
+
+      expect(
+        buildAuthRepositoryForFlavor(
+          AppFlavor.development,
+          supportDirectory: null,
+        ),
+        isA<FakeAuthRepository>(),
+      );
+      expect(
+        buildAuthRepositoryForFlavor(
+          AppFlavor.staging,
+          supportDirectory: tempDir,
+          attendanceScheduler: WorkmanagerAttendanceScheduler(
+            workmanager: _MockWorkmanager(),
+          ),
+        ),
+        isA<SiapAuthRepository>(),
+      );
+      expect(
+        buildAuthRepositoryForFlavor(
+          AppFlavor.production,
+          supportDirectory: tempDir,
+        ),
+        isA<SiapAuthRepository>(),
       );
     });
   });

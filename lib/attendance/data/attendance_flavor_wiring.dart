@@ -22,6 +22,11 @@ import 'package:auto_attendance/attendance/data/saved_location_provider.dart';
 import 'package:auto_attendance/attendance/data/secure_credential_store.dart';
 import 'package:auto_attendance/attendance/data/siap_authenticator.dart';
 import 'package:auto_attendance/attendance/service/attendance_service.dart';
+import 'package:auto_attendance/auth/data/auth_repository.dart';
+import 'package:auto_attendance/auth/data/fake_auth_repository.dart';
+import 'package:auto_attendance/auth/data/profile_settings_store.dart';
+import 'package:auto_attendance/auth/data/siap_auth_repository.dart';
+import 'package:auto_attendance/background/attendance_scheduler.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
@@ -124,6 +129,45 @@ AttendanceService buildAttendanceServiceForFlavor(
     ),
     stateStore: FileDailyCheckStateStore(
       storageFile: File('${dir.path}/daily_check_state.json'),
+    ),
+  );
+}
+
+AuthRepository buildAuthRepositoryForFlavor(
+  AppFlavor flavor, {
+  required Directory? supportDirectory,
+  http.Client? httpClient,
+  CredentialStore? credentialStore,
+  AttendanceScheduler? attendanceScheduler,
+}) {
+  if (flavor == AppFlavor.development) {
+    return FakeAuthRepository();
+  }
+  final dir = supportDirectory!;
+  final client = httpClient ?? http.Client();
+  final store = credentialStore ?? const SecureCredentialStore();
+  final authenticator = SiapSsoAuthenticator(client: client);
+  final apiClient = MagangHubApiClient(
+    client: client,
+    authenticator: authenticator,
+    credentialStore: store,
+    logContent: fallbackLogContent,
+  );
+  return SiapAuthRepository(
+    authenticator: authenticator,
+    profileApiClient: apiClient,
+    credentialStore: store,
+    dailyCheckStateStore: FileDailyCheckStateStore(
+      storageFile: File('${dir.path}/daily_check_state.json'),
+    ),
+    profileSettingsStore: FileProfileSettingsStore(
+      storageFile: File('${dir.path}/profile_settings.json'),
+    ),
+    attendanceScheduler:
+        attendanceScheduler ?? WorkmanagerAttendanceScheduler(),
+    savedLocationProvider: SavedLocationProvider(
+      storageFile: File('${dir.path}/saved_location.json'),
+      profileApiClient: apiClient,
     ),
   );
 }
