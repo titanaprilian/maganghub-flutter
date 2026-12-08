@@ -9,6 +9,9 @@ AttendanceService buildBackgroundAttendanceService() {
     apiClient: FakeAttendanceApiClient(),
     locationProvider: FakeLocationProvider(),
     notifier: FakeAttendanceNotifier(),
+    holidayProvider: FakeHolidayProvider(),
+    logbookPool: FakeLogbookPoolRepository(),
+    stateStore: FakeDailyCheckStateStore(),
   );
 }
 
