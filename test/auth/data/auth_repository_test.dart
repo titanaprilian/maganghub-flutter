@@ -101,11 +101,45 @@ void main() {
         final status = await repository.checkSession();
 
         expect(status, const AuthSessionAuthenticated(sampleProfile));
+        expect(
+          status.hashCode,
+          const AuthSessionAuthenticated(sampleProfile).hashCode,
+        );
+        final nonConstProfile = ParticipantProfile(
+          companyLatitude: -6.2345,
+          companyLongitude: 106.8234,
+          companyAddress: 'PT Magang Nusantara',
+          offDays: List<String>.unmodifiable(['Saturday', 'Sunday']),
+        );
+        expect(sampleProfile, nonConstProfile);
+        expect(sampleProfile.hashCode, nonConstProfile.hashCode);
+        expect(
+          const AuthSessionUnauthenticated().hashCode,
+          const AuthSessionUnauthenticated().hashCode,
+        );
+        expect(
+          const AuthSessionReLoginRequired('r').hashCode,
+          const AuthSessionReLoginRequired('r').hashCode,
+        );
         final seeded = await profileSettingsStore.readSettings();
         expect(seeded?.companyLocation, 'PT Magang Nusantara');
         expect(seeded?.offDays, {DateTime.saturday, DateTime.sunday});
       },
     );
+
+    test('checkSession returns reLoginRequired and sets flag on '
+        'AuthCredentialsException', () async {
+      await credentialStore.saveCredentials(
+        const SiapCredentials(username: 'intern@example.com', password: 'pw'),
+      );
+      when(() => profileApiClient.fetchProfile())
+          .thenThrow(const AuthCredentialsException('Token rejected.'));
+
+      final status = await repository.checkSession();
+
+      expect(status, const AuthSessionReLoginRequired('Token rejected.'));
+      expect(await dailyCheckStateStore.isAuthReLoginRequired(), isTrue);
+    });
 
     test('login saves credentials and token, clears re-login, seeds profile '
         'and location, and schedules periodic check', () async {

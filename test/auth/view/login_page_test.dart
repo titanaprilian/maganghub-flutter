@@ -58,7 +58,7 @@ void main() {
         find.byKey(const Key('login_password_field')),
         'secret123',
       );
-      await tester.tap(find.byKey(const Key('login_submit_button')));
+      await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump();
 
       verify(
@@ -144,6 +144,24 @@ void main() {
       expect(find.text('Session expired'), findsOneWidget);
       expect(
         find.text('Your SIAPkerja session expired during a background check.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('uses fallback copy when AuthReLoginRequired reason is empty', (
+      tester,
+    ) async {
+      when(() => authBloc.state).thenReturn(const AuthReLoginRequired(''));
+
+      await tester.pumpApp(
+        BlocProvider<AuthBloc>.value(value: authBloc, child: const LoginView()),
+      );
+
+      expect(
+        find.text(
+          'Your SIAPkerja session expired. Sign in again to resume '
+          'auto-attendance.',
+        ),
         findsOneWidget,
       );
     });

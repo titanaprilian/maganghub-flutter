@@ -26,6 +26,21 @@ void main() {
     test('initial state is AuthUnknown', () {
       final bloc = AuthBloc(repository: repository);
       expect(bloc.state, const AuthUnknown());
+      expect(const AuthUnknown().hashCode, const AuthUnknown().hashCode);
+      expect(
+        const AuthUnauthenticated().hashCode,
+        const AuthUnauthenticated().hashCode,
+      );
+      expect(const AuthSubmitting().hashCode, const AuthSubmitting().hashCode);
+      expect(
+        const AuthAuthenticated(sampleProfile).hashCode,
+        const AuthAuthenticated(sampleProfile).hashCode,
+      );
+      expect(
+        const AuthReLoginRequired('x').hashCode,
+        const AuthReLoginRequired('x').hashCode,
+      );
+      expect(const AuthFailure('x').hashCode, const AuthFailure('x').hashCode);
     });
 
     group('AuthCheckRequested', () {

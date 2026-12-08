@@ -1,23 +1,33 @@
+import 'dart:async';
+
 import 'package:auto_attendance/app/app.dart';
 import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:auto_attendance/auth/auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _MockAuthRepository extends Mock implements AuthRepository;
 
 void main() {
   group('App', () {
-    testWidgets('renders LoginPage on first launch when unauthenticated', (
+    testWidgets('renders AuthUnknown loading state then LoginPage', (
       tester,
     ) async {
       final repository = AttendanceRepository(
         apiClient: FakeAttendanceApiClient(),
         clock: FakeClock(),
       );
-      final authRepository = FakeAuthRepository();
+      final authRepository = _MockAuthRepository();
+      final completer = Completer<AuthSessionStatus>();
+      when(authRepository.checkSession).thenAnswer((_) => completer.future);
 
       await tester.pumpWidget(
         App(attendanceRepository: repository, authRepository: authRepository),
       );
+      expect(find.text('Checking SIAPkerja session...'), findsOneWidget);
+
+      completer.complete(const AuthSessionUnauthenticated());
       await tester.pumpAndSettle();
 
       expect(find.byType(LoginPage), findsOneWidget);
@@ -51,22 +61,27 @@ void main() {
       expect(find.text('Ready'), findsOneWidget);
     });
 
-    testWidgets('renders AttendancePage when already authenticated', (
-      tester,
-    ) async {
-      final repository = AttendanceRepository(
-        apiClient: FakeAttendanceApiClient(),
-        clock: FakeClock(),
-      );
-      final authRepository = FakeAuthRepository(isAuthenticated: true);
+    testWidgets(
+      'renders AttendancePage when already authenticated and logs out',
+      (tester) async {
+        final repository = AttendanceRepository(
+          apiClient: FakeAttendanceApiClient(),
+          clock: FakeClock(),
+        );
+        final authRepository = FakeAuthRepository(isAuthenticated: true);
 
-      await tester.pumpWidget(
-        App(attendanceRepository: repository, authRepository: authRepository),
-      );
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          App(attendanceRepository: repository, authRepository: authRepository),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.byType(AttendancePage), findsOneWidget);
-    });
+        expect(find.byType(AttendancePage), findsOneWidget);
+        await tester.tap(find.byKey(const Key('attendance_logout_button')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(LoginPage), findsOneWidget);
+      },
+    );
 
     testWidgets('renders re-login banner when session requires re-login', (
       tester,
@@ -84,6 +99,26 @@ void main() {
 
       expect(find.byType(LoginPage), findsOneWidget);
       expect(find.byKey(const Key('login_relogin_banner')), findsOneWidget);
+    });
+
+    testWidgets('renders error banner on LoginPage when checkSession fails', (
+      tester,
+    ) async {
+      final repository = AttendanceRepository(
+        apiClient: FakeAttendanceApiClient(),
+        clock: FakeClock(),
+      );
+      final authRepository = FakeAuthRepository(
+        checkSessionError: Exception('offline'),
+      );
+
+      await tester.pumpWidget(
+        App(attendanceRepository: repository, authRepository: authRepository),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(LoginPage), findsOneWidget);
+      expect(find.byKey(const Key('login_error_banner')), findsOneWidget);
     });
   });
 }

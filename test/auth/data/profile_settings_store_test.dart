@@ -109,6 +109,27 @@ void main() {
 
       expect(second.companyLocation, 'My Custom Pin');
       expect(second.offDays, {DateTime.friday});
+
+      final cleared = await store.seedFromProfile(
+        const ParticipantProfile(offDays: ['Monday']),
+      );
+      expect(cleared.companyLocation, 'My Custom Pin');
+      expect(cleared.offDays, {DateTime.monday});
+      expect(
+        cleared.copyWith(companyLocation: 'Other').hashCode,
+        isNot(equals(cleared.hashCode)),
+      );
+
+      final uncustomized = const SeededProfileSettings(
+        companyLocation: 'Existing',
+      ).copyWith(offDays: {DateTime.tuesday});
+      expect(
+        mergeProfileSeed(
+          uncustomized,
+          const ParticipantProfile(offDays: []),
+        ).companyLocation,
+        'Existing',
+      );
     });
   });
 }
