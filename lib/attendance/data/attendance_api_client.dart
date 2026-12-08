@@ -1,4 +1,5 @@
 import 'package:auto_attendance/attendance/data/location_provider.dart';
+import 'package:auto_attendance/attendance/data/magang_hub_models.dart';
 import 'package:flutter/foundation.dart';
 
 enum AttendanceStatus { unknown, checkedIn, notCheckedIn }
@@ -29,5 +30,6 @@ abstract interface class AttendanceApiClient {
   Future<AttendanceRecord> submitCheckIn({
     required DateTime now,
     LocationSnapshot? location,
+    AttendanceLogContent? logContent,
   });
 }

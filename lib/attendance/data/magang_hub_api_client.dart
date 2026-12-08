@@ -70,6 +70,7 @@ final class MagangHubApiClient
   Future<CheckInPayload> buildCheckInPayload({
     required DateTime now,
     LocationSnapshot? location,
+    AttendanceLogContent? logContent,
   }) async {
     final profile = await fetchProfile();
     final latitude = location?.latitude ?? profile.companyLatitude;
@@ -84,7 +85,7 @@ final class MagangHubApiClient
       latitude: latitude,
       longitude: longitude,
       location: profile.companyAddress,
-      content: _logContent(now),
+      content: logContent ?? _logContent(now),
     );
   }
 
@@ -92,8 +93,13 @@ final class MagangHubApiClient
   Future<AttendanceRecord> submitCheckIn({
     required DateTime now,
     LocationSnapshot? location,
+    AttendanceLogContent? logContent,
   }) async {
-    final payload = await buildCheckInPayload(now: now, location: location);
+    final payload = await buildCheckInPayload(
+      now: now,
+      location: location,
+      logContent: logContent,
+    );
     final response = await _authorized(
       'POST',
       '/attendances/with-daily-log',

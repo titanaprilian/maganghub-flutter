@@ -20,10 +20,12 @@ final class DryRunAttendanceApiClient implements AttendanceApiClient {
   Future<AttendanceRecord> submitCheckIn({
     required DateTime now,
     LocationSnapshot? location,
+    AttendanceLogContent? logContent,
   }) async {
     lastPayload = await _inner.buildCheckInPayload(
       now: now,
       location: location,
+      logContent: logContent,
     );
     return AttendanceRecord(
       status: AttendanceStatus.notCheckedIn,
