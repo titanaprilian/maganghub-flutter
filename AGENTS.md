@@ -19,7 +19,7 @@ Use the repository skills under `.agents/skills/` instead of ad-hoc verification
 
 - **Android UI and Patrol verification:** follow `.agents/skills/verify/SKILL.md` and drive tests through `.agents/skills/verify/scripts/verify_android.sh` (`launch`, `doctor`, `drive`, `cleanup`). Keep proof artifacts in `build/verify-artifacts/<run-id>/`. Run `/maintain-verification-skill` when adding or changing user-facing flows.
 - **AttendanceBloc formal verification:** run `.agents/skills/attendance-state-machine/scripts/run_check.sh` whenever you edit `lib/attendance/bloc/attendance_bloc.dart`, `attendance_state.dart`, `attendance_event.dart`, or `AttendanceRepository.fetchTodayStatus()`. Read TLC results with `/statechart`, and update the sync commit with `/maintain-formal-verification-skill`.
-- **Future background logic:** add a dedicated formal verification skill under `.agents/skills/` when real `AttendanceService` check-in, retry, or scheduling logic lands.
+- **AttendanceService formal verification:** run `.agents/skills/attendance-service/scripts/run_check.sh` whenever you edit `lib/attendance/service/attendance_service.dart`, `schedule_config.dart`, `daily_check_state.dart`, or `logbook_pool_repository.dart`. Read TLC results with `/statechart`, and update the sync commit with `/maintain-formal-verification-skill`.
 
 ## Test-first workflow
 
@@ -55,6 +55,6 @@ npx --yes jscpd@5
 flutter build apk --flavor development --target lib/main_development.dart --debug
 ```
 
-Run `.agents/skills/attendance-state-machine/scripts/run_check.sh` after `AttendanceBloc` or `AttendanceRepository` changes, and run the `.agents/skills/verify/` workflow for Android UI, flavor, or Patrol changes.
+Run `.agents/skills/attendance-state-machine/scripts/run_check.sh` after `AttendanceBloc` or `AttendanceRepository` changes, run `.agents/skills/attendance-service/scripts/run_check.sh` after `AttendanceService` changes, and run the `.agents/skills/verify/` workflow for Android UI, flavor, or Patrol changes.
 
 CI in `.github/workflows/main.yaml` runs `semantic-pull-request` (Conventional Commit PR titles such as `feat:`, `fix:`, `chore:`, `docs:`), `flutter_package` (format check, `flutter analyze`, `bloc lint`, `very_good test --coverage`), `spell-check` across `**/*.md`, and `duplicate-check` (`npx --yes jscpd@5` using `.jscpd.json`).
