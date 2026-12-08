@@ -51,5 +51,26 @@ void main() {
         AttendanceState(viewStatus: AttendanceViewStatus.failure),
       ],
     );
+
+    test('AttendanceState compares recentHistory element-by-element', () {
+      final a = AttendanceState(
+        recentHistory: [
+          CheckRunLogEntry(
+            timestamp: DateTime.utc(2026, 3, 2, 1),
+            outcome: CheckRunOutcome.skipped,
+          ),
+        ],
+      );
+      final b = AttendanceState(
+        recentHistory: [
+          CheckRunLogEntry(
+            timestamp: DateTime.utc(2026, 3, 2, 2),
+            outcome: CheckRunOutcome.reminded,
+          ),
+        ],
+      );
+      expect(a == b, isFalse);
+      expect(a == a.copyWith(), isTrue);
+    });
   });
 }

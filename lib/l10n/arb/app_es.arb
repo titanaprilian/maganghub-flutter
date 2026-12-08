@@ -75,5 +75,321 @@
     "logoutTooltip": "Cerrar sesión",
     "@logoutTooltip": {
         "description": "Información emergente del botón para cerrar sesión"
+    },
+    "navDashboardLabel": "Inicio",
+    "@navDashboardLabel": {
+        "description": "Etiqueta de navegación para la pestaña de inicio"
+    },
+    "navLogbookLabel": "Bitácora",
+    "@navLogbookLabel": {
+        "description": "Etiqueta de navegación para el pool de bitácora"
+    },
+    "navSettingsLabel": "Ajustes",
+    "@navSettingsLabel": {
+        "description": "Etiqueta de navegación para la pestaña de ajustes"
+    },
+    "logbookPageTitle": "Pool de bitácora",
+    "@logbookPageTitle": {
+        "description": "Título de la página del pool de bitácora"
+    },
+    "logbookAddEntryButton": "Agregar entrada",
+    "@logbookAddEntryButton": {
+        "description": "Botón para agregar una entrada de bitácora"
+    },
+    "logbookImportJsonButton": "Importar JSON",
+    "@logbookImportJsonButton": {
+        "description": "Botón para abrir la importación JSON"
+    },
+    "logbookEmptyTitle": "Sin entradas en la bitácora",
+    "@logbookEmptyTitle": {
+        "description": "Título vacío cuando no hay entradas en el pool"
+    },
+    "logbookEmptyBody": "Agrega entradas o importa un archivo logs_pool.json para rotar los envíos diarios.",
+    "@logbookEmptyBody": {
+        "description": "Descripción vacía del pool de bitácora"
+    },
+    "logbookNextUpBadge": "Siguiente",
+    "@logbookNextUpBadge": {
+        "description": "Insignia de la siguiente entrada en rotación"
+    },
+    "logbookUsedCountLabel": "Usado {count}x",
+    "@logbookUsedCountLabel": {
+        "description": "Cantidad de usos de una entrada",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "logbookEditTooltip": "Editar entrada",
+    "@logbookEditTooltip": {
+        "description": "Información emergente para editar entrada"
+    },
+    "logbookDeleteTooltip": "Eliminar entrada",
+    "@logbookDeleteTooltip": {
+        "description": "Información emergente para eliminar entrada"
+    },
+    "logbookAddDialogTitle": "Agregar entrada",
+    "@logbookAddDialogTitle": {
+        "description": "Título del diálogo para agregar entrada"
+    },
+    "logbookEditDialogTitle": "Editar entrada",
+    "@logbookEditDialogTitle": {
+        "description": "Título del diálogo para editar entrada"
+    },
+    "logbookActivityLabel": "Registro de actividad",
+    "@logbookActivityLabel": {
+        "description": "Etiqueta de campo de actividad"
+    },
+    "logbookLessonLabel": "Lección aprendida",
+    "@logbookLessonLabel": {
+        "description": "Etiqueta de campo de lección aprendida"
+    },
+    "logbookObstaclesLabel": "Obstáculos",
+    "@logbookObstaclesLabel": {
+        "description": "Etiqueta de campo de obstáculos"
+    },
+    "logbookFieldRequiredError": "Este campo es obligatorio.",
+    "@logbookFieldRequiredError": {
+        "description": "Error de campo obligatorio"
+    },
+    "logbookSaveButton": "Guardar entrada",
+    "@logbookSaveButton": {
+        "description": "Botón para guardar entrada"
+    },
+    "logbookCancelButton": "Cancelar",
+    "@logbookCancelButton": {
+        "description": "Botón para cancelar"
+    },
+    "logbookImportTitle": "Importar logs_pool.json",
+    "@logbookImportTitle": {
+        "description": "Título de la hoja de importación JSON"
+    },
+    "logbookImportPickFileButton": "Elegir archivo .json",
+    "@logbookImportPickFileButton": {
+        "description": "Botón para elegir archivo JSON"
+    },
+    "logbookImportPasteLabel": "Pegar arreglo JSON",
+    "@logbookImportPasteLabel": {
+        "description": "Etiqueta para pegar arreglo JSON"
+    },
+    "logbookImportModeAppend": "Anexar",
+    "@logbookImportModeAppend": {
+        "description": "Modo de importación para anexar entradas"
+    },
+    "logbookImportModeReplace": "Reemplazar",
+    "@logbookImportModeReplace": {
+        "description": "Modo de importación para reemplazar el pool"
+    },
+    "logbookImportPreviewReady": "{count} entradas listas para importar",
+    "@logbookImportPreviewReady": {
+        "description": "Vista previa de entradas válidas",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "logbookImportConfirmButton": "Importar entradas",
+    "@logbookImportConfirmButton": {
+        "description": "Botón para confirmar la importación"
+    },
+    "logbookImportSuccessBanner": "Se importaron {count} entradas al pool.",
+    "@logbookImportSuccessBanner": {
+        "description": "Aviso de éxito al importar entradas",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "logbookLoadError": "No se pudieron cargar las entradas.",
+    "@logbookLoadError": {
+        "description": "Error al cargar el pool de bitácora"
+    },
+    "logbookRetryButton": "Reintentar",
+    "@logbookRetryButton": {
+        "description": "Botón para reintentar"
+    },
+    "settingsPageTitle": "Ajustes",
+    "@settingsPageTitle": {
+        "description": "Título de la página de ajustes"
+    },
+    "settingsAutoAbsentTitle": "Asistencia automática en segundo plano",
+    "@settingsAutoAbsentTitle": {
+        "description": "Título del interruptor principal"
+    },
+    "settingsAutoAbsentSubtitle": "Enviar recordatorios cada hora y registrar antes del límite diario.",
+    "@settingsAutoAbsentSubtitle": {
+        "description": "Subtítulo explicativo del interruptor principal"
+    },
+    "settingsScheduleSectionTitle": "Horario (WIB)",
+    "@settingsScheduleSectionTitle": {
+        "description": "Título de sección de horario"
+    },
+    "settingsReminderStartLabel": "Hora de inicio de recordatorios",
+    "@settingsReminderStartLabel": {
+        "description": "Etiqueta de hora de inicio de recordatorios"
+    },
+    "settingsDeadlineLabel": "Límite de asistencia automática",
+    "@settingsDeadlineLabel": {
+        "description": "Etiqueta de límite diario"
+    },
+    "settingsInvalidTimeWindowError": "La hora de inicio debe ser anterior al límite.",
+    "@settingsInvalidTimeWindowError": {
+        "description": "Error cuando el inicio es mayor o igual al límite"
+    },
+    "settingsOffDaysSectionTitle": "Días libres semanales",
+    "@settingsOffDaysSectionTitle": {
+        "description": "Título de sección de días libres"
+    },
+    "settingsNationalHolidaysLabel": "Omitir feriados nacionales de Indonesia",
+    "@settingsNationalHolidaysLabel": {
+        "description": "Etiqueta para omitir feriados nacionales"
+    },
+    "settingsLocationSectionTitle": "Ubicación de registro guardada",
+    "@settingsLocationSectionTitle": {
+        "description": "Título de sección de ubicación guardada"
+    },
+    "settingsLocationLabel": "Nombre de ubicación",
+    "@settingsLocationLabel": {
+        "description": "Etiqueta de nombre de ubicación"
+    },
+    "settingsLatitudeLabel": "Latitud",
+    "@settingsLatitudeLabel": {
+        "description": "Etiqueta de latitud"
+    },
+    "settingsLongitudeLabel": "Longitud",
+    "@settingsLongitudeLabel": {
+        "description": "Etiqueta de longitud"
+    },
+    "settingsSaveLocationButton": "Guardar ubicación",
+    "@settingsSaveLocationButton": {
+        "description": "Botón para guardar ubicación"
+    },
+    "settingsResetLocationButton": "Restablecer ubicación de la empresa",
+    "@settingsResetLocationButton": {
+        "description": "Botón para restablecer ubicación de la empresa"
+    },
+    "settingsInvalidCoordinatesError": "Ingresa latitud y longitud numéricas válidas.",
+    "@settingsInvalidCoordinatesError": {
+        "description": "Error de coordenadas inválidas"
+    },
+    "settingsBatteryCardTitle": "Mantener verificaciones confiables",
+    "@settingsBatteryCardTitle": {
+        "description": "Título de la tarjeta de optimización de batería"
+    },
+    "settingsBatteryCardBody": "Dispositivos Xiaomi, Samsung y Oppo pueden pausar tareas en segundo plano. Desactiva la optimización de batería.",
+    "@settingsBatteryCardBody": {
+        "description": "Cuerpo de la tarjeta de optimización de batería"
+    },
+    "settingsBatteryOpenButton": "Abrir ajustes de batería",
+    "@settingsBatteryOpenButton": {
+        "description": "Botón para abrir ajustes de batería"
+    },
+    "settingsBatteryDismissButton": "Ocultar",
+    "@settingsBatteryDismissButton": {
+        "description": "Botón para ocultar la tarjeta de batería"
+    },
+    "settingsAccountSectionTitle": "Cuenta",
+    "@settingsAccountSectionTitle": {
+        "description": "Título de sección de cuenta"
+    },
+    "settingsLogoutButton": "Cerrar sesión",
+    "@settingsLogoutButton": {
+        "description": "Botón para cerrar sesión"
+    },
+    "settingsSavedFeedback": "Ajustes guardados.",
+    "@settingsSavedFeedback": {
+        "description": "Mensaje de confirmación al guardar ajustes"
+    },
+    "settingsLocationResetFeedback": "Ubicación restablecida.",
+    "@settingsLocationResetFeedback": {
+        "description": "Mensaje al restablecer ubicación"
+    },
+    "dashboardTodayTitle": "Hoy",
+    "@dashboardTodayTitle": {
+        "description": "Título de la tarjeta de estado de hoy"
+    },
+    "dashboardCheckedInAt": "Registrado a las {time} WIB",
+    "@dashboardCheckedInAt": {
+        "description": "Texto con hora de registro",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "dashboardNotCheckedIn": "Sin registro aún",
+    "@dashboardNotCheckedIn": {
+        "description": "Texto cuando no hay registro hoy"
+    },
+    "dashboardCheckingStatus": "Verificando asistencia de hoy...",
+    "@dashboardCheckingStatus": {
+        "description": "Texto de carga de asistencia"
+    },
+    "dashboardCheckFailed": "No se pudo cargar la asistencia de hoy.",
+    "@dashboardCheckFailed": {
+        "description": "Texto de detalle cuando falla la carga de asistencia"
+    },
+    "dashboardCheckNowButton": "Verificar ahora",
+    "@dashboardCheckNowButton": {
+        "description": "Botón para verificar asistencia"
+    },
+    "dashboardNextScheduleTitle": "Horario",
+    "@dashboardNextScheduleTitle": {
+        "description": "Título de la tarjeta de horario"
+    },
+    "dashboardNextScheduleSummary": "Recordatorios desde {start} WIB, límite {deadline} WIB",
+    "@dashboardNextScheduleSummary": {
+        "description": "Resumen de horario configurado",
+        "placeholders": {
+            "start": {
+                "type": "String"
+            },
+            "deadline": {
+                "type": "String"
+            }
+        }
+    },
+    "dashboardAutomationPaused": "Asistencia automática en pausa",
+    "@dashboardAutomationPaused": {
+        "description": "Texto cuando la asistencia automática está pausada"
+    },
+    "dashboardNextLogbookTitle": "Siguiente entrada de bitácora",
+    "@dashboardNextLogbookTitle": {
+        "description": "Título de la vista previa de bitácora"
+    },
+    "dashboardNoLogbookEntry": "Sin entradas en el pool. Agrega entradas en la pestaña Bitácora.",
+    "@dashboardNoLogbookEntry": {
+        "description": "Mensaje cuando no hay entradas en el pool"
+    },
+    "dashboardRunHistoryTitle": "Ejecuciones recientes",
+    "@dashboardRunHistoryTitle": {
+        "description": "Título del historial de ejecuciones"
+    },
+    "dashboardNoRunHistory": "Sin ejecuciones registradas hoy.",
+    "@dashboardNoRunHistory": {
+        "description": "Mensaje cuando no hay ejecuciones hoy"
+    },
+    "dashboardOutcomeSkipped": "Omitido",
+    "@dashboardOutcomeSkipped": {
+        "description": "Etiqueta de resultado omitido"
+    },
+    "dashboardOutcomeReminded": "Recordado",
+    "@dashboardOutcomeReminded": {
+        "description": "Etiqueta de resultado recordado"
+    },
+    "dashboardOutcomeSubmitted": "Enviado",
+    "@dashboardOutcomeSubmitted": {
+        "description": "Etiqueta de resultado enviado"
+    },
+    "dashboardOutcomeDryRun": "Simulacro",
+    "@dashboardOutcomeDryRun": {
+        "description": "Etiqueta de simulacro"
+    },
+    "dashboardOutcomeError": "Error",
+    "@dashboardOutcomeError": {
+        "description": "Etiqueta de error"
     }
 }

@@ -54,9 +54,33 @@ Future<void> bootstrapFlavor(AppFlavor flavor) async {
         flavor,
         supportDirectory: supportDir,
       );
+      final logbookPoolRepository = buildLogbookPoolRepositoryForFlavor(
+        flavor,
+        supportDirectory: supportDir,
+      );
+      final scheduleConfigStore = buildScheduleConfigStoreForFlavor(
+        flavor,
+        supportDirectory: supportDir,
+      );
+      final dailyCheckStateStore = buildDailyCheckStateStoreForFlavor(
+        flavor,
+        supportDirectory: supportDir,
+      );
+      final settingsRepository = buildSettingsRepositoryForFlavor(
+        flavor,
+        supportDirectory: supportDir,
+      );
       return App(
         attendanceRepository: repository,
         authRepository: authRepository,
+        logbookPoolRepository: logbookPoolRepository,
+        scheduleConfigStore: scheduleConfigStore,
+        dailyCheckStateStore: dailyCheckStateStore,
+        settingsRepository: settingsRepository,
+        jsonFilePicker: const MethodChannelJsonFilePicker(),
+        clock: flavor == AppFlavor.development
+            ? FakeClock()
+            : const SystemClock(),
       );
     },
     onInitialized: () async {

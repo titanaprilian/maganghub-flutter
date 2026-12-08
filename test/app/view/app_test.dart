@@ -120,5 +120,34 @@ void main() {
       expect(find.byType(LoginPage), findsOneWidget);
       expect(find.byKey(const Key('login_error_banner')), findsOneWidget);
     });
+
+    testWidgets('switches between Dashboard, Logbook, and Settings tabs', (
+      tester,
+    ) async {
+      final repository = AttendanceRepository(
+        apiClient: FakeAttendanceApiClient(),
+        clock: FakeClock(),
+      );
+      final authRepository = FakeAuthRepository(isAuthenticated: true);
+
+      await tester.pumpWidget(
+        App(attendanceRepository: repository, authRepository: authRepository),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AttendancePage), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('nav_logbook_tab')));
+      await tester.pumpAndSettle();
+      expect(find.text('No logbook entries yet'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('nav_settings_tab')));
+      await tester.pumpAndSettle();
+      expect(find.text('Background auto-absent'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('nav_dashboard_tab')));
+      await tester.pumpAndSettle();
+      expect(find.byType(AttendancePage), findsOneWidget);
+    });
   });
 }

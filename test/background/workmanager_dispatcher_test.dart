@@ -5,6 +5,7 @@ import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:auto_attendance/auth/auth.dart';
 import 'package:auto_attendance/background/attendance_scheduler.dart';
 import 'package:auto_attendance/background/workmanager_dispatcher.dart';
+import 'package:auto_attendance/settings/settings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -77,6 +78,88 @@ void main() {
         expect(production.apiClient, isA<MagangHubApiClient>());
         expect(production.locationProvider, isA<SavedLocationProvider>());
         expect(production.notifier, isA<LocalAttendanceNotifier>());
+
+        await FileProfileSettingsStore(
+          storageFile: File('${tempDir.path}/profile_settings.json'),
+        ).saveSettings(
+          const SeededProfileSettings(
+            offDays: {DateTime.friday},
+            offDaysCustomized: true,
+          ),
+        );
+        final withCustomOffDays = await buildBackgroundAttendanceService(
+          flavorName: 'staging',
+          supportDirectory: tempDir,
+        );
+        expect(withCustomOffDays.config.offDays, {DateTime.friday});
+      },
+    );
+
+    test(
+      'flavor builders wire dev and non-dev repositories and stores',
+      () async {
+        final tempDir = await Directory.systemTemp.createTemp('builders_test_');
+        addTearDown(() => tempDir.delete(recursive: true));
+
+        expect(
+          buildLogbookPoolRepositoryForFlavor(
+            AppFlavor.development,
+            supportDirectory: null,
+          ),
+          isA<FakeLogbookPoolRepository>(),
+        );
+        expect(
+          buildLogbookPoolRepositoryForFlavor(
+            AppFlavor.production,
+            supportDirectory: tempDir,
+          ),
+          isA<FileLogbookPoolRepository>(),
+        );
+
+        expect(
+          buildDailyCheckStateStoreForFlavor(
+            AppFlavor.development,
+            supportDirectory: null,
+          ),
+          isA<FakeDailyCheckStateStore>(),
+        );
+        expect(
+          buildDailyCheckStateStoreForFlavor(
+            AppFlavor.production,
+            supportDirectory: tempDir,
+          ),
+          isA<FileDailyCheckStateStore>(),
+        );
+
+        expect(
+          buildScheduleConfigStoreForFlavor(
+            AppFlavor.development,
+            supportDirectory: null,
+          ),
+          isA<FakeScheduleConfigStore>(),
+        );
+        expect(
+          buildScheduleConfigStoreForFlavor(
+            AppFlavor.production,
+            supportDirectory: tempDir,
+          ),
+          isA<FileScheduleConfigStore>(),
+        );
+
+        final devSettings = buildSettingsRepositoryForFlavor(
+          AppFlavor.development,
+          supportDirectory: null,
+        );
+        expect(devSettings, isA<SettingsRepository>());
+        await devSettings.attendanceScheduler.syncSchedule(enabled: true);
+        await devSettings.attendanceScheduler.registerPeriodicCheck();
+        await devSettings.attendanceScheduler.cancelPeriodicCheck();
+
+        final prodSettings = buildSettingsRepositoryForFlavor(
+          AppFlavor.production,
+          supportDirectory: tempDir,
+        );
+        expect(prodSettings, isA<SettingsRepository>());
       },
     );
 
