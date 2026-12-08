@@ -1,4 +1,3 @@
-import 'package:auto_attendance/counter/counter.dart';
 import 'package:auto_attendance/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,7 +13,7 @@ class const App({super.key}) extends StatelessWidget {
       ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const CounterPage(),
+      home: const Scaffold(),
     );
   }
 }

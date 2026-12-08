@@ -1,7 +1,19 @@
 {
     "@@locale": "es",
-    "counterAppBarTitle": "Contador",
-    "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
+    "attendanceAppBarTitle": "Auto Attendance",
+    "@attendanceAppBarTitle": {
+        "description": "Texto mostrado en la AppBar de la página de asistencia"
+    },
+    "attendanceIdleStatus": "Inactivo",
+    "@attendanceIdleStatus": {
+        "description": "Etiqueta de estado antes de ejecutar una verificación"
+    },
+    "attendanceReadyStatus": "Listo",
+    "@attendanceReadyStatus": {
+        "description": "Etiqueta de estado cuando se carga la asistencia"
+    },
+    "attendanceErrorStatus": "Error",
+    "@attendanceErrorStatus": {
+        "description": "Etiqueta de estado cuando falla la carga de asistencia"
     }
 }

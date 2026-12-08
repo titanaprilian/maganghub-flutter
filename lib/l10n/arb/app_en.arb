@@ -1,7 +1,19 @@
 {
     "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
+    "attendanceAppBarTitle": "Auto Attendance",
+    "@attendanceAppBarTitle": {
+        "description": "Text shown in the AppBar of the Attendance Page"
+    },
+    "attendanceIdleStatus": "Idle",
+    "@attendanceIdleStatus": {
+        "description": "Status label shown before any attendance check has run"
+    },
+    "attendanceReadyStatus": "Ready",
+    "@attendanceReadyStatus": {
+        "description": "Status label shown when attendance status has been loaded"
+    },
+    "attendanceErrorStatus": "Error",
+    "@attendanceErrorStatus": {
+        "description": "Status label shown when loading attendance status fails"
     }
 }
