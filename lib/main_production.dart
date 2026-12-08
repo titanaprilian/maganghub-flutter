@@ -1,6 +1,11 @@
 import 'package:auto_attendance/app/app.dart';
+import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:auto_attendance/bootstrap.dart';
 
 Future<void> main() async {
-  await bootstrap(() => const App());
+  final attendanceRepository = AttendanceRepository(
+    apiClient: FakeAttendanceApiClient(),
+    clock: FakeClock(),
+  );
+  await bootstrap(() => App(attendanceRepository: attendanceRepository));
 }

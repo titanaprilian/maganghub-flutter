@@ -1,15 +1,16 @@
-// Ignore for testing purposes
-// ignore_for_file: prefer_const_constructors
-
 import 'package:auto_attendance/app/app.dart';
+import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('App', () {
-    testWidgets('renders MaterialApp', (tester) async {
-      await tester.pumpWidget(App());
-      expect(find.byType(MaterialApp), findsOneWidget);
+    testWidgets('renders AttendancePage', (tester) async {
+      final repository = AttendanceRepository(
+        apiClient: FakeAttendanceApiClient(),
+        clock: FakeClock(),
+      );
+      await tester.pumpWidget(App(attendanceRepository: repository));
+      expect(find.byType(AttendancePage), findsOneWidget);
     });
   });
 }
