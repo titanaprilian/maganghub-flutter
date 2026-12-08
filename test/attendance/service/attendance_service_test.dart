@@ -373,5 +373,32 @@ void main() {
         expect(apiClient.fetchCount, equals(1));
       },
     );
+
+    test(
+      'handles AuthCredentialsException and generic errors on submitCheckIn',
+      () async {
+        final entry = await logbookPool.addEntry(
+          activityLog: 'Activity',
+          lessonLearned: 'Lesson',
+          obstacles: 'None',
+        );
+        clock.currentTime = wib(2026, 6, 1, 23, 30);
+        final service = buildService();
+
+        // Generic transient exception returns false without advancing cursor.
+        apiClient.submitErrorToThrow = const SsoFlowException(
+          step: 2,
+          message: 'Temporary SSO failure',
+        );
+        expect(await service.runScheduledCheck(), isFalse);
+        expect((await logbookPool.peekNext())?.id, equals(entry.id));
+
+        // AuthCredentialsException pauses retries and notifies high-priority.
+        apiClient.submitErrorToThrow = const AuthCredentialsException();
+        expect(await service.runScheduledCheck(), isTrue);
+        expect(await stateStore.isAuthReLoginRequired(), isTrue);
+        expect(notifier.detailedNotifications.single.highPriority, isTrue);
+      },
+    );
   });
 }

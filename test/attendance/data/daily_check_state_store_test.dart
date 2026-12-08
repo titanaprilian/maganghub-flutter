@@ -25,6 +25,20 @@ void main() {
       expect(config.checkNationalHolidays, isTrue);
     });
 
+    test('ClockTime supports comparison and value equality', () {
+      const earlier = ClockTime(hour: 16, minute: 0);
+      // Non-const instance exercises value-equality branch beyond identical().
+      // ignore: prefer_const_constructors
+      final same = ClockTime(hour: 16, minute: 0);
+      const later = ClockTime(hour: 23, minute: 30);
+
+      expect(earlier, equals(same));
+      expect(earlier, isNot(equals(later)));
+      expect(earlier.hashCode, equals(same.hashCode));
+      expect(earlier.compareTo(later), isNegative);
+      expect(later.compareTo(earlier), isPositive);
+    });
+
     test('parses offDays from ParticipantProfile day names', () {
       expect(
         ScheduleConfig.parseOffDays(const ['Saturday', 'Sunday']),
@@ -93,6 +107,28 @@ void main() {
       expect(day.history, hasLength(1));
       expect(day.history.single.outcome, equals(CheckRunOutcome.submitted));
     });
+
+    test('CheckRunLogEntry supports equality and unknown outcome fallback', () {
+      final ts = DateTime.utc(2026, 6, 1, 9);
+      final a = CheckRunLogEntry(
+        timestamp: ts,
+        outcome: CheckRunOutcome.reminded,
+        message: 'Slot 16:00',
+      );
+      final b = CheckRunLogEntry(
+        timestamp: ts,
+        outcome: CheckRunOutcome.reminded,
+        message: 'Slot 16:00',
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+
+      final parsed = CheckRunLogEntry.fromJson({
+        'timestamp': ts.toIso8601String(),
+        'outcome': 'unknown_value',
+      });
+      expect(parsed.outcome, equals(CheckRunOutcome.error));
+    });
   });
 }
 
@@ -138,6 +174,25 @@ void _runContractTests({
       expect(june1.history, hasLength(1));
       expect(june2.lastRemindedSlot, isNull);
       expect(june2.history, isEmpty);
+
+      await store.saveDay(
+        DailyCheckState(
+          date: '2026-06-02',
+          lastRemindedSlot: 1020,
+          history: [
+            CheckRunLogEntry(
+              timestamp: ts,
+              outcome: CheckRunOutcome.reminded,
+              message: 'Slot 17:00',
+            ),
+          ],
+        ),
+      );
+      expect(
+        (await store.loadDay('2026-06-02')).lastRemindedSlot,
+        equals(1020),
+      );
+      expect((await store.loadDay('2026-06-01')).lastRemindedSlot, equals(960));
     });
   });
 }
