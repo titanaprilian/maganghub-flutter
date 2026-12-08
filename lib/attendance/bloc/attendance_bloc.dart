@@ -1,7 +1,7 @@
 import 'package:auto_attendance/attendance/data/attendance_api_client.dart';
 import 'package:auto_attendance/attendance/data/attendance_repository.dart';
 import 'package:bloc/bloc.dart';
-import 'package:flutter/foundation.dart';
+import 'package:meta/meta.dart';
 
 part 'attendance_event.dart';
 part 'attendance_state.dart';
