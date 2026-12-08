@@ -5,6 +5,7 @@ typedef DetailedSentNotification = ({
   String title,
   String body,
   bool highPriority,
+  AttendanceNotificationChannel? channel,
 });
 
 final class FakeAttendanceNotifier implements AttendanceNotifier {
@@ -17,12 +18,14 @@ final class FakeAttendanceNotifier implements AttendanceNotifier {
     required String title,
     required String body,
     bool highPriority = false,
+    AttendanceNotificationChannel? channel,
   }) async {
     sentNotifications.add((title: title, body: body));
     detailedNotifications.add((
       title: title,
       body: body,
       highPriority: highPriority,
+      channel: channel,
     ));
   }
 }

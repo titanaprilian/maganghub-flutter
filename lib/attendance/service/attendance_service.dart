@@ -126,6 +126,8 @@ class AttendanceService {
       await notifier.notify(
         title: 'Auto-absen gagal',
         body: 'Logbook pool empty — cannot auto-submit',
+        highPriority: true,
+        channel: AttendanceNotificationChannel.alerts,
       );
       await _recordOutcome(
         dayState,
@@ -180,6 +182,7 @@ class AttendanceService {
     await notifier.notify(
       title: 'Absen MagangHub berhasil',
       body: 'Auto-absen tercatat untuk ${dayState.date}.$wrapNotice',
+      channel: AttendanceNotificationChannel.results,
     );
     await stateStore.saveDay(
       dayState.appendEntry(
@@ -211,6 +214,7 @@ class AttendanceService {
         body:
             'Belum absen MagangHub hari ini — '
             'auto-absen akan berjalan pukul $deadline',
+        channel: AttendanceNotificationChannel.reminders,
       );
       await stateStore.saveDay(
         dayState.appendEntry(
@@ -236,6 +240,7 @@ class AttendanceService {
       title: 'Sesi MagangHub kedaluwarsa',
       body: 'Silakan login ulang ke SIAPkerja untuk melanjutkan auto-absen.',
       highPriority: true,
+      channel: AttendanceNotificationChannel.alerts,
     );
     await _recordOutcome(dayState, now, CheckRunOutcome.error, '$error');
     return true;

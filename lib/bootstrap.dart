@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:auto_attendance/app/app.dart';
+import 'package:auto_attendance/attendance/attendance.dart';
+import 'package:auto_attendance/background/attendance_scheduler.dart';
 import 'package:auto_attendance/background/workmanager_dispatcher.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/widgets.dart';
@@ -20,7 +23,10 @@ class const AppBlocObserver() extends BlocObserver {
   }
 }
 
-Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
+Future<void> bootstrap(
+  FutureOr<Widget> Function() builder, {
+  Future<void> Function()? onInitialized,
+}) async {
   WidgetsFlutterBinding.ensureInitialized();
 
   FlutterError.onError = (details) {
@@ -30,6 +36,20 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   Bloc.observer = const AppBlocObserver();
 
   await Workmanager().initialize(callbackDispatcher);
+  if (onInitialized != null) {
+    await onInitialized();
+  }
 
   runApp(await builder());
+}
+
+Future<void> bootstrapFlavor(AppFlavor flavor) async {
+  final repository = buildAttendanceRepositoryForFlavor(flavor);
+  await bootstrap(
+    () => App(attendanceRepository: repository),
+    onInitialized: () async {
+      await LocalAttendanceNotifier().requestPermission();
+      await WorkmanagerAttendanceScheduler().syncSchedule(enabled: true);
+    },
+  );
 }

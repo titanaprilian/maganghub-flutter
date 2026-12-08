@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:auto_attendance/background/workmanager_dispatcher.dart';
@@ -35,15 +36,41 @@ void main() {
 
   group('workmanager_dispatcher', () {
     test(
-      'buildBackgroundAttendanceService wires fake implementations',
+      'buildBackgroundAttendanceService wires fake implementations for dev',
       () async {
-        final service = buildBackgroundAttendanceService();
+        final service = await buildBackgroundAttendanceService();
 
         expect(service.clock, isA<FakeClock>());
         expect(service.apiClient, isA<FakeAttendanceApiClient>());
         expect(service.locationProvider, isA<FakeLocationProvider>());
         expect(service.notifier, isA<FakeAttendanceNotifier>());
         expect(await service.runScheduledCheck(), isTrue);
+      },
+    );
+
+    test(
+      'buildBackgroundAttendanceService wires staging and production flavors',
+      () async {
+        final tempDir = await Directory.systemTemp.createTemp('flavor_test_');
+        addTearDown(() => tempDir.delete(recursive: true));
+
+        final staging = await buildBackgroundAttendanceService(
+          flavorName: 'staging',
+          supportDirectory: tempDir,
+        );
+        expect(staging.clock, isA<SystemClock>());
+        expect(staging.apiClient, isA<DryRunAttendanceApiClient>());
+        expect(staging.locationProvider, isA<SavedLocationProvider>());
+        expect(staging.notifier, isA<LocalAttendanceNotifier>());
+
+        final production = await buildBackgroundAttendanceService(
+          flavorName: 'production',
+          supportDirectory: tempDir,
+        );
+        expect(production.clock, isA<SystemClock>());
+        expect(production.apiClient, isA<MagangHubApiClient>());
+        expect(production.locationProvider, isA<SavedLocationProvider>());
+        expect(production.notifier, isA<LocalAttendanceNotifier>());
       },
     );
   });

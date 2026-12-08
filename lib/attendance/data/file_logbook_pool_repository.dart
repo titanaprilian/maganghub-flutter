@@ -5,16 +5,9 @@ import 'package:auto_attendance/attendance/data/clock.dart';
 import 'package:auto_attendance/attendance/data/logbook_entry.dart';
 import 'package:auto_attendance/attendance/data/logbook_pool_repository.dart';
 
-final class _SystemClock implements Clock {
-  const new();
-
-  @override
-  DateTime now() => DateTime.now();
-}
-
 final class FileLogbookPoolRepository implements LogbookPoolRepository {
   new({required this.storageFile, Clock? clock})
-    : _clock = clock ?? const _SystemClock();
+    : _clock = clock ?? const SystemClock();
 
   final File storageFile;
   final Clock _clock;
