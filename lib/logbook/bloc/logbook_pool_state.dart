@@ -39,7 +39,7 @@ final class LogbookImportPreview {
           other.rawJson == rawJson &&
           other.mode == mode &&
           other.parsedCount == parsedCount &&
-          listEquals(other.errors, errors);
+          _itemsEqual(other.errors, errors);
 
   @override
   int get hashCode =>
@@ -90,7 +90,7 @@ final class LogbookManagerState {
       identical(this, other) ||
       other is LogbookManagerState &&
           other.status == status &&
-          listEquals(other.entries, entries) &&
+          _itemsEqual(other.entries, entries) &&
           other.nextEntryId == nextEntryId &&
           other.importPreview == importPreview &&
           other.importSuccessCount == importSuccessCount;
@@ -103,4 +103,12 @@ final class LogbookManagerState {
     importPreview,
     importSuccessCount,
   );
+}
+
+bool _itemsEqual<T>(List<T> a, List<T> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }

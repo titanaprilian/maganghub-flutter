@@ -8,7 +8,7 @@ import 'package:auto_attendance/attendance/data/schedule_config.dart';
 import 'package:auto_attendance/attendance/data/schedule_config_store.dart';
 import 'package:auto_attendance/attendance/service/attendance_service.dart';
 import 'package:bloc/bloc.dart';
-import 'package:flutter/foundation.dart';
+import 'package:meta/meta.dart';
 
 part 'attendance_event.dart';
 part 'attendance_state.dart';

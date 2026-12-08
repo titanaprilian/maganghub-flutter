@@ -45,7 +45,18 @@ final class AttendanceState {
           other.record == record &&
           other.scheduleConfig == scheduleConfig &&
           other.nextLogbookEntry == nextLogbookEntry &&
-          listEquals(other.recentHistory, recentHistory);
+          _historyEquals(other.recentHistory, recentHistory);
+
+  static bool _historyEquals(
+    List<CheckRunLogEntry> a,
+    List<CheckRunLogEntry> b,
+  ) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
 
   @override
   int get hashCode => Object.hash(

@@ -1,6 +1,6 @@
 import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:bloc/bloc.dart';
-import 'package:flutter/foundation.dart';
+import 'package:meta/meta.dart';
 
 part 'logbook_pool_event.dart';
 part 'logbook_pool_state.dart';
