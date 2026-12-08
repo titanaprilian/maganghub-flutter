@@ -43,11 +43,12 @@ flutter build apk --flavor development --target lib/main_development.dart
 
 ## Run checks and tests
 
-Run formatting, static analysis, and unit and widget tests with coverage:
+Run formatting, static analysis, duplicate code detection, and unit and widget tests with coverage:
 
 ```bash
 dart format --set-exit-if-changed .
 flutter analyze
+npx --yes jscpd@5
 very_good test --coverage
 ```
 

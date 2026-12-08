@@ -51,9 +51,10 @@ Run these checks from the repository root before committing or opening a pull re
 dart format --set-exit-if-changed .
 flutter analyze
 very_good test --coverage
+npx --yes jscpd@5
 flutter build apk --flavor development --target lib/main_development.dart --debug
 ```
 
 Run `.agents/skills/attendance-state-machine/scripts/run_check.sh` after `AttendanceBloc` or `AttendanceRepository` changes, and run the `.agents/skills/verify/` workflow for Android UI, flavor, or Patrol changes.
 
-CI in `.github/workflows/main.yaml` runs `semantic-pull-request` (Conventional Commit PR titles such as `feat:`, `fix:`, `chore:`, `docs:`), `flutter_package` (format check, `flutter analyze`, `bloc lint`, `very_good test --coverage`), and `spell-check` across `**/*.md`.
+CI in `.github/workflows/main.yaml` runs `semantic-pull-request` (Conventional Commit PR titles such as `feat:`, `fix:`, `chore:`, `docs:`), `flutter_package` (format check, `flutter analyze`, `bloc lint`, `very_good test --coverage`), `spell-check` across `**/*.md`, and `duplicate-check` (`npx --yes jscpd@5` using `.jscpd.json`).

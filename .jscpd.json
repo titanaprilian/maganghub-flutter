@@ -1,0 +1,14 @@
+{
+  "path": ["lib"],
+  "format": ["dart"],
+  "ignore": [
+    "lib/l10n/gen/**",
+    "**/*.g.dart",
+    "**/*.freezed.dart"
+  ],
+  "minLines": 10,
+  "minTokens": 70,
+  "threshold": 5,
+  "reporters": ["console"],
+  "gitignore": true
+}

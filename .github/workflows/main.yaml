@@ -28,3 +28,13 @@ jobs:
       includes: |
         **/*.md
       modified_files_only: false
+
+  duplicate-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check duplicate Dart code
+        run: npx --yes jscpd@5
