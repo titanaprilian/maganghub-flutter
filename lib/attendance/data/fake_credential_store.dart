@@ -28,4 +28,11 @@ final class FakeCredentialStore implements CredentialStore {
   @override
   Future<void> writeAuthRequiresReLogin({required bool value}) async =>
       authRequiresReLogin = value;
+
+  @override
+  Future<void> clear() async {
+    credentials = null;
+    accessToken = null;
+    authRequiresReLogin = false;
+  }
 }

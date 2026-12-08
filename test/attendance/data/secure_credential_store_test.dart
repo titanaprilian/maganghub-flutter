@@ -63,4 +63,19 @@ void main() {
       isNot(contains('secret')),
     );
   });
+
+  test('clear removes credentials, access token, and re-login flag', () async {
+    final store = SecureCredentialStore(storage: storage);
+    await store.saveCredentials(
+      const SiapCredentials(username: 'u', password: 'p'),
+    );
+    await store.writeAccessToken('tok');
+    await store.writeAuthRequiresReLogin(value: true);
+
+    await store.clear();
+
+    expect(await store.readCredentials(), isNull);
+    expect(await store.readAccessToken(), isNull);
+    expect(await store.readAuthRequiresReLogin(), isFalse);
+  });
 }

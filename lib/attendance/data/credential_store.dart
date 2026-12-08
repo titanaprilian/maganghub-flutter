@@ -34,4 +34,6 @@ abstract interface class CredentialStore {
   Future<bool> readAuthRequiresReLogin();
 
   Future<void> writeAuthRequiresReLogin({required bool value});
+
+  Future<void> clear();
 }

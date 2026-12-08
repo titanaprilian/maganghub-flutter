@@ -3,10 +3,10 @@ import 'dart:developer';
 
 import 'package:auto_attendance/app/app.dart';
 import 'package:auto_attendance/attendance/attendance.dart';
-import 'package:auto_attendance/background/attendance_scheduler.dart';
 import 'package:auto_attendance/background/workmanager_dispatcher.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/widgets.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:workmanager/workmanager.dart';
 
 class const AppBlocObserver() extends BlocObserver {
@@ -46,10 +46,21 @@ Future<void> bootstrap(
 Future<void> bootstrapFlavor(AppFlavor flavor) async {
   final repository = buildAttendanceRepositoryForFlavor(flavor);
   await bootstrap(
-    () => App(attendanceRepository: repository),
+    () async {
+      final supportDir = flavor == AppFlavor.development
+          ? null
+          : await getApplicationSupportDirectory();
+      final authRepository = buildAuthRepositoryForFlavor(
+        flavor,
+        supportDirectory: supportDir,
+      );
+      return App(
+        attendanceRepository: repository,
+        authRepository: authRepository,
+      );
+    },
     onInitialized: () async {
       await LocalAttendanceNotifier().requestPermission();
-      await WorkmanagerAttendanceScheduler().syncSchedule(enabled: true);
     },
   );
 }

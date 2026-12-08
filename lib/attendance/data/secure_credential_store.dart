@@ -41,4 +41,12 @@ final class SecureCredentialStore implements CredentialStore {
   @override
   Future<void> writeAuthRequiresReLogin({required bool value}) =>
       _storage.write(key: reLoginKey, value: value.toString());
+
+  @override
+  Future<void> clear() async {
+    await _storage.delete(key: usernameKey);
+    await _storage.delete(key: passwordKey);
+    await _storage.delete(key: tokenKey);
+    await _storage.delete(key: reLoginKey);
+  }
 }

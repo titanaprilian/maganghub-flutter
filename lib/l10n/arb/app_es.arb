@@ -15,5 +15,65 @@
     "attendanceErrorStatus": "Error",
     "@attendanceErrorStatus": {
         "description": "Etiqueta de estado cuando falla la carga de asistencia"
+    },
+    "authCheckingStatus": "Verificando sesión de SIAPkerja...",
+    "@authCheckingStatus": {
+        "description": "Texto mostrado mientras se verifica la sesión guardada"
+    },
+    "loginTitle": "Inicia sesión en SIAPkerja",
+    "@loginTitle": {
+        "description": "Título de la pantalla de inicio de sesión de SIAPkerja"
+    },
+    "loginSubtitle": "Conecta tu cuenta de Kemnaker para sincronizar tu perfil de pasantía y el horario de asistencia.",
+    "@loginSubtitle": {
+        "description": "Subtítulo que explica el inicio de sesión de SIAPkerja"
+    },
+    "loginUsernameLabel": "Correo o usuario de SIAPkerja",
+    "@loginUsernameLabel": {
+        "description": "Etiqueta del campo de correo o usuario de SIAPkerja"
+    },
+    "loginUsernameEmptyError": "Ingresa tu correo o usuario de SIAPkerja.",
+    "@loginUsernameEmptyError": {
+        "description": "Error de validación cuando el usuario está vacío"
+    },
+    "loginPasswordLabel": "Contraseña",
+    "@loginPasswordLabel": {
+        "description": "Etiqueta del campo de contraseña"
+    },
+    "loginPasswordEmptyError": "Ingresa tu contraseña de SIAPkerja.",
+    "@loginPasswordEmptyError": {
+        "description": "Error de validación cuando la contraseña está vacía"
+    },
+    "loginShowPasswordTooltip": "Mostrar contraseña",
+    "@loginShowPasswordTooltip": {
+        "description": "Información emergente para mostrar la contraseña"
+    },
+    "loginHidePasswordTooltip": "Ocultar contraseña",
+    "@loginHidePasswordTooltip": {
+        "description": "Información emergente para ocultar la contraseña"
+    },
+    "loginPrivacyNote": "Tus credenciales se guardan cifradas en este dispositivo en Android Keystore y se envían solo a Kemnaker SIAPkerja SSO.",
+    "@loginPrivacyNote": {
+        "description": "Nota de privacidad sobre el almacenamiento cifrado local"
+    },
+    "loginSubmitButton": "Iniciar sesión",
+    "@loginSubmitButton": {
+        "description": "Etiqueta del botón principal de inicio de sesión"
+    },
+    "loginSubmittingButton": "Iniciando sesión...",
+    "@loginSubmittingButton": {
+        "description": "Etiqueta del botón mientras se procesa el inicio de sesión"
+    },
+    "loginReLoginBannerTitle": "Sesión expirada",
+    "@loginReLoginBannerTitle": {
+        "description": "Título del aviso cuando expira la sesión en segundo plano"
+    },
+    "loginReLoginBannerFallback": "Tu sesión de SIAPkerja expiró. Inicia sesión de nuevo para reanudar la asistencia automática.",
+    "@loginReLoginBannerFallback": {
+        "description": "Mensaje predeterminado cuando expira la sesión en segundo plano"
+    },
+    "logoutTooltip": "Cerrar sesión",
+    "@logoutTooltip": {
+        "description": "Información emergente del botón para cerrar sesión"
     }
 }
