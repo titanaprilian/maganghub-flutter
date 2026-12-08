@@ -22,6 +22,7 @@ import 'package:auto_attendance/attendance/data/saved_location_provider.dart';
 import 'package:auto_attendance/attendance/data/secure_credential_store.dart';
 import 'package:auto_attendance/attendance/data/siap_authenticator.dart';
 import 'package:auto_attendance/attendance/service/attendance_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 enum AppFlavor {
@@ -36,7 +37,8 @@ enum AppFlavor {
   };
 }
 
-AttendanceLogContent _fallbackLogContent(DateTime date) =>
+@visibleForTesting
+AttendanceLogContent fallbackLogContent(DateTime date) =>
     const AttendanceLogContent(
       activityLog: '',
       lessonLearned: '',
@@ -52,7 +54,7 @@ MagangHubApiClient _buildMagangHubClient({
     client: client,
     authenticator: SiapSsoAuthenticator(client: client),
     credentialStore: credentialStore ?? const SecureCredentialStore(),
-    logContent: _fallbackLogContent,
+    logContent: fallbackLogContent,
   );
 }
 

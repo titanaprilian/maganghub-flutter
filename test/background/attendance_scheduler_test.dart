@@ -41,6 +41,10 @@ void main() {
       scheduler = WorkmanagerAttendanceScheduler(workmanager: workmanager);
     });
 
+    test('defaults to Workmanager singleton when omitted', () {
+      expect(WorkmanagerAttendanceScheduler(), isNotNull);
+    });
+
     test('registerPeriodicCheck schedules 15-minute connected task', () async {
       await scheduler.registerPeriodicCheck();
 

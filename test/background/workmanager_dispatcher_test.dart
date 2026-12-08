@@ -73,5 +73,47 @@ void main() {
         expect(production.notifier, isA<LocalAttendanceNotifier>());
       },
     );
+
+    test(
+      'buildBackgroundAttendanceService resolves support dir via path_provider',
+      () async {
+        final tempDir = await Directory.systemTemp.createTemp('pp_test_');
+        addTearDown(() => tempDir.delete(recursive: true));
+
+        const channel = MethodChannel('plugins.flutter.io/path_provider');
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (call) async => tempDir.path);
+        addTearDown(
+          () => TestDefaultBinaryMessengerBinding
+              .instance
+              .defaultBinaryMessenger
+              .setMockMethodCallHandler(channel, null),
+        );
+
+        final staging = await buildBackgroundAttendanceService(
+          flavorName: 'staging',
+        );
+        expect(staging.apiClient, isA<DryRunAttendanceApiClient>());
+      },
+    );
+
+    test('buildAttendanceRepositoryForFlavor wires each flavor', () {
+      expect(
+        buildAttendanceRepositoryForFlavor(AppFlavor.development),
+        isA<AttendanceRepository>(),
+      );
+      expect(
+        buildAttendanceRepositoryForFlavor(AppFlavor.staging),
+        isA<AttendanceRepository>(),
+      );
+      expect(
+        buildAttendanceRepositoryForFlavor(AppFlavor.production),
+        isA<AttendanceRepository>(),
+      );
+      expect(
+        fallbackLogContent(DateTime.utc(2026)),
+        isA<AttendanceLogContent>(),
+      );
+    });
   });
 }
