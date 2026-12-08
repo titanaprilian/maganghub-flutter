@@ -42,6 +42,67 @@ void main() {
       expect(updated.usedCount, 1);
       expect(updated.lastUsedAt, isNull);
     });
+
+    test(
+      'LogbookRotationResult and LogbookImportError support value equality',
+      () {
+        final suffix = DateTime.now().year.toString();
+        final e = LogbookEntry(
+          id: '1-$suffix',
+          activityLog: 'A',
+          lessonLearned: 'L',
+          obstacles: 'O',
+        );
+        final r1 = LogbookRotationResult(
+          usedEntry: e,
+          nextEntry: e,
+          wrapped: true,
+          cursorIndex: 0,
+        );
+        final r2 = LogbookRotationResult(
+          usedEntry: e,
+          nextEntry: e,
+          wrapped: true,
+          cursorIndex: 0,
+        );
+        expect(r1, r2);
+        expect(r1.hashCode, r2.hashCode);
+        expect(
+          r1,
+          isNot(
+            LogbookRotationResult(
+              usedEntry: e,
+              nextEntry: e,
+              wrapped: false,
+              cursorIndex: 1,
+            ),
+          ),
+        );
+
+        final err1 = LogbookImportError(
+          index: 0,
+          field: 'activity_log-$suffix',
+          message: 'Required',
+        );
+        final err2 = LogbookImportError(
+          index: 0,
+          field: 'activity_log-$suffix',
+          message: 'Required',
+        );
+        expect(err1, err2);
+        expect(err1.hashCode, err2.hashCode);
+        expect(
+          err1,
+          isNot(
+            LogbookImportError(
+              index: 1,
+              field: 'activity_log-$suffix',
+              message: 'Required',
+            ),
+          ),
+        );
+      },
+    );
   });
 
   group('LogbookPoolParser', () {
@@ -200,6 +261,28 @@ void main() {
         expect(all[0].lastUsedAt, DateTime.utc(2026, 12, 8, 9));
       },
     );
+
+    test('uses default clock when clock is omitted', () async {
+      final file = File('${tempDir.path}/default_clock.json');
+      final fileRepo = FileLogbookPoolRepository(storageFile: file);
+      final fakeRepo = FakeLogbookPoolRepository();
+
+      await fileRepo.addEntry(
+        activityLog: 'A',
+        lessonLearned: 'L',
+        obstacles: 'O',
+      );
+      await fakeRepo.addEntry(
+        activityLog: 'A',
+        lessonLearned: 'L',
+        obstacles: 'O',
+      );
+
+      final fileResult = await fileRepo.markCurrentUsed();
+      final fakeResult = await fakeRepo.markCurrentUsed();
+      expect(fileResult.usedEntry?.lastUsedAt, isNotNull);
+      expect(fakeResult.usedEntry?.lastUsedAt, isNotNull);
+    });
   });
 }
 
@@ -266,6 +349,10 @@ void runRepositoryContractTests({
       final reordered = await repo.reorderEntries([e3.id, e1.id, e2.id]);
       expect(reordered.map((e) => e.id), [e3.id, e1.id, e2.id]);
       expect((await repo.peekNext())?.id, e2.id);
+
+      // Partial orderedIds preserves omitted entries at the end.
+      final partial = await repo.reorderEntries([e1.id]);
+      expect(partial.map((e) => e.id), [e1.id, e3.id, e2.id]);
     });
 
     test(
