@@ -59,6 +59,15 @@ void main() {
       expect(snapshot.locationLabel, 'Initial Office');
       expect(snapshot.latitude, -6.2);
       expect(snapshot.longitude, 106.8);
+
+      await profileStore.saveSettings(
+        const SeededProfileSettings(
+          offDays: {DateTime.monday},
+          offDaysCustomized: true,
+        ),
+      );
+      final customized = await repo.loadSettings();
+      expect(customized.config.offDays, {DateTime.monday});
     });
 
     test('saveScheduleConfig persists config, syncs scheduler, '

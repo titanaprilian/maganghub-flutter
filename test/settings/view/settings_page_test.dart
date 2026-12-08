@@ -2,6 +2,7 @@ import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:auto_attendance/auth/auth.dart';
 import 'package:auto_attendance/background/attendance_scheduler.dart';
 import 'package:auto_attendance/settings/settings.dart';
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +11,8 @@ import 'package:mocktail/mocktail.dart';
 import '../../helpers/helpers.dart';
 
 class _MockAttendanceScheduler extends Mock implements AttendanceScheduler;
+
+class _MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc;
 
 void main() {
   group('SettingsPage', () {
@@ -122,5 +125,112 @@ void main() {
       expect(reset?.companyLocation, defaultFakeProfile.companyAddress);
       expect(reset?.locationCustomized, isFalse);
     });
+
+    testWidgets(
+      'SettingsPage toggles switches, picks times, shows validation error, '
+      'validates location, and logs out',
+      (tester) async {
+        final authBloc = _MockAuthBloc();
+        when(() => authBloc.state)
+            .thenReturn(const AuthAuthenticated(defaultFakeProfile));
+
+        await tester.pumpApp(
+          MultiRepositoryProvider(
+            providers: [
+              RepositoryProvider<SettingsRepository>.value(value: repository),
+            ],
+            child: BlocProvider<AuthBloc>.value(
+              value: authBloc,
+              child: const SettingsPage(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const Key('settings_master_toggle')));
+        await tester.pumpAndSettle();
+        expect((await scheduleStore.loadConfig()).enabled, isFalse);
+
+        await tester.ensureVisible(find.byKey(const Key('settings_offday_1')));
+        await tester.tap(find.byKey(const Key('settings_offday_1')));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(
+          find.byKey(const Key('settings_holidays_toggle')),
+        );
+        await tester.tap(find.byKey(const Key('settings_holidays_toggle')));
+        await tester.pumpAndSettle();
+        expect(
+          (await scheduleStore.loadConfig()).checkNationalHolidays,
+          isFalse,
+        );
+
+        // Pick an invalid reminder time (>= 23:30) to show validation error.
+        await tester.ensureVisible(
+          find.byKey(const Key('settings_reminder_time_tile')),
+        );
+        await tester.tap(find.byKey(const Key('settings_reminder_time_tile')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.keyboard_outlined));
+        await tester.pumpAndSettle();
+        final fields = find.descendant(
+          of: find.byType(Dialog),
+          matching: find.byType(TextFormField),
+        );
+        await tester.enterText(fields.at(0), '23');
+        await tester.enterText(fields.at(1), '45');
+        await tester.tap(find.text('OK'));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const Key('settings_time_validation_error')),
+          findsOneWidget,
+        );
+
+        // Pick a valid deadline time.
+        await tester.ensureVisible(
+          find.byKey(const Key('settings_deadline_time_tile')),
+        );
+        await tester.tap(find.byKey(const Key('settings_deadline_time_tile')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('OK'));
+        await tester.pumpAndSettle();
+
+        // Trigger location form validation errors.
+        await tester.ensureVisible(
+          find.byKey(const Key('settings_location_label_field')),
+        );
+        await tester.enterText(
+          find.byKey(const Key('settings_location_label_field')),
+          '',
+        );
+        await tester.enterText(
+          find.byKey(const Key('settings_latitude_field')),
+          'abc',
+        );
+        await tester.enterText(
+          find.byKey(const Key('settings_longitude_field')),
+          'xyz',
+        );
+        await tester.ensureVisible(
+          find.byKey(const Key('settings_save_location_button')),
+        );
+        await tester.tap(
+          find.byKey(const Key('settings_save_location_button')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('This field is required.'), findsOneWidget);
+        expect(
+          find.text('Enter valid numeric latitude and longitude.'),
+          findsNWidgets(2),
+        );
+
+        // Logout.
+        await tester.ensureVisible(
+          find.byKey(const Key('settings_logout_button')),
+        );
+        await tester.tap(find.byKey(const Key('settings_logout_button')));
+        verify(() => authBloc.add(const AuthLogoutRequested())).called(1);
+      },
+    );
   });
 }

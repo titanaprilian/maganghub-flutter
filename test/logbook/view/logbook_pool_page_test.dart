@@ -3,8 +3,11 @@ import 'package:auto_attendance/logbook/logbook.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/helpers.dart';
+
+class _MockLogbookPoolRepository extends Mock implements LogbookPoolRepository;
 
 void main() {
   group('LogbookPoolPage', () {
@@ -120,6 +123,78 @@ void main() {
 
       expect(find.text('Imported task'), findsOneWidget);
       expect(find.text('Imported 1 entries into the pool.'), findsOneWidget);
+    });
+
+    testWidgets('LogbookPoolPage provides bloc, handles loading/error/retry, '
+        'pick file, mode switch, validation, and cancel', (tester) async {
+      final mockRepo = _MockLogbookPoolRepository();
+      when(mockRepo.loadEntries).thenThrow(Exception('fail'));
+      filePicker.nextContent = 'not-json';
+
+      await tester.pumpApp(
+        MultiRepositoryProvider(
+          providers: [
+            RepositoryProvider<LogbookPoolRepository>.value(value: mockRepo),
+            RepositoryProvider<JsonFilePicker>.value(value: filePicker),
+          ],
+          child: const LogbookPoolPage(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Could not load logbook entries.'), findsOneWidget);
+
+      const e1 = LogbookEntry(
+        id: 'id-1',
+        activityLog: 'First',
+        lessonLearned: 'L1',
+        obstacles: 'O1',
+      );
+      const e2 = LogbookEntry(
+        id: 'id-2',
+        activityLog: 'Second',
+        lessonLearned: 'L2',
+        obstacles: 'O2',
+      );
+      when(mockRepo.loadEntries).thenAnswer((_) async => [e1, e2]);
+      when(mockRepo.peekNext).thenAnswer((_) async => e1);
+      when(() => mockRepo.reorderEntries(any()))
+          .thenAnswer((_) async => [e2, e1]);
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(find.text('First'), findsOneWidget);
+
+      await tester.drag(
+        find.byIcon(Icons.drag_handle_outlined).first,
+        const Offset(0, 160),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('logbook_add_entry_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('logbook_entry_save_button')));
+      await tester.pumpAndSettle();
+      expect(find.text('This field is required.'), findsNWidgets(3));
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('logbook_import_json_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const Key('logbook_import_pick_file_button')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Invalid JSON'), findsOneWidget);
+
+      await tester.tap(find.text('Replace pool'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.byKey(const Key('logbook_import_json_field')),
+        '[{"activity_log":""}]',
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('#1:'), findsNWidgets(3));
     });
   });
 }

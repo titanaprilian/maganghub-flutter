@@ -131,5 +131,58 @@ void main() {
       expect(find.text('Reminded · 16:00 WIB'), findsOneWidget);
       expect(find.text('Reminder sent'), findsOneWidget);
     });
+
+    testWidgets(
+      'renders paused schedule, all outcome types, and dispatches refresh',
+      (tester) async {
+        when(() => bloc.state).thenReturn(
+          AttendanceState(
+            viewStatus: AttendanceViewStatus.loaded,
+            record: const AttendanceRecord(
+              status: AttendanceStatus.notCheckedIn,
+            ),
+            scheduleConfig: const ScheduleConfig(enabled: false),
+            recentHistory: [
+              CheckRunLogEntry(
+                timestamp: DateTime.utc(2026, 3, 2, 1),
+                outcome: CheckRunOutcome.skipped,
+                message: 'Off day',
+              ),
+              CheckRunLogEntry(
+                timestamp: DateTime.utc(2026, 3, 2, 2),
+                outcome: CheckRunOutcome.submitted,
+                message: 'Submitted',
+              ),
+              CheckRunLogEntry(
+                timestamp: DateTime.utc(2026, 3, 2, 3),
+                outcome: CheckRunOutcome.dryRun,
+                message: 'Dry run',
+              ),
+              CheckRunLogEntry(
+                timestamp: DateTime.utc(2026, 3, 2, 4),
+                outcome: CheckRunOutcome.error,
+                message: 'Failed',
+              ),
+            ],
+          ),
+        );
+
+        await tester.pumpApp(
+          BlocProvider<AttendanceBloc>.value(
+            value: bloc,
+            child: const AttendanceView(),
+          ),
+        );
+
+        expect(find.text('Background auto-absent is paused'), findsOneWidget);
+        expect(find.text('Skipped · 08:00 WIB'), findsOneWidget);
+        expect(find.text('Submitted · 09:00 WIB'), findsOneWidget);
+        expect(find.text('Dry run · 10:00 WIB'), findsOneWidget);
+        expect(find.text('Error · 11:00 WIB'), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('dashboard_check_now_button')));
+        verify(() => bloc.add(const AttendanceStatusRequested())).called(1);
+      },
+    );
   });
 }

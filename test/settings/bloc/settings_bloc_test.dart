@@ -8,6 +8,8 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockAttendanceScheduler extends Mock implements AttendanceScheduler;
 
+class _MockSettingsRepository extends Mock implements SettingsRepository;
+
 void main() {
   group('SettingsBloc', () {
     late FakeScheduleConfigStore scheduleStore;
@@ -16,6 +18,7 @@ void main() {
     late FakeNotificationPermissionRequester permissionRequester;
     late FakeBatteryOptimizationLauncher batteryLauncher;
     late SettingsRepository repository;
+    late SettingsRepository mockRepo;
 
     setUp(() {
       scheduleStore = FakeScheduleConfigStore();
@@ -158,6 +161,26 @@ void main() {
         expect(bloc.state.latitude, defaultFakeProfile.companyLatitude);
         expect(batteryLauncher.openCount, 1);
         expect(bloc.state.config.batteryHelperDismissed, isTrue);
+      },
+    );
+
+    blocTest<SettingsBloc, SettingsState>(
+      'emits failure on load error and resetFailed on reset error',
+      setUp: () {
+        mockRepo = _MockSettingsRepository();
+        when(mockRepo.loadSettings).thenThrow(Exception('load failed'));
+        when(mockRepo.resetToCompanyLocation)
+            .thenThrow(Exception('reset failed'));
+      },
+      build: () => SettingsBloc(repository: mockRepo),
+      act: (bloc) async {
+        bloc
+          ..add(const SettingsLoadRequested())
+          ..add(const SettingsLocationResetRequested());
+      },
+      verify: (bloc) {
+        expect(bloc.state.status, SettingsStatus.failure);
+        expect(bloc.state.feedback, SettingsFeedback.resetFailed);
       },
     );
   });

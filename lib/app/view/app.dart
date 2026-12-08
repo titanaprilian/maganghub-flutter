@@ -39,7 +39,7 @@ class App extends StatelessWidget {
                  ),
                ),
              ),
-             attendanceScheduler: _NoopScheduler(),
+             attendanceScheduler: const NoopAttendanceScheduler(),
              notificationPermissionRequester:
                  FakeNotificationPermissionRequester(),
              batteryOptimizationLauncher: FakeBatteryOptimizationLauncher(),
@@ -91,17 +91,6 @@ class App extends StatelessWidget {
       ),
     );
   }
-}
-
-final class _NoopScheduler implements AttendanceScheduler {
-  @override
-  Future<void> cancelPeriodicCheck() async {}
-
-  @override
-  Future<void> registerPeriodicCheck() async {}
-
-  @override
-  Future<void> syncSchedule({required bool enabled}) async {}
 }
 
 class AuthGate extends StatelessWidget {

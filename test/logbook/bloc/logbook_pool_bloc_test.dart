@@ -2,11 +2,19 @@ import 'package:auto_attendance/attendance/attendance.dart';
 import 'package:auto_attendance/logbook/logbook.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _MockLogbookPoolRepository extends Mock implements LogbookPoolRepository;
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(LogbookImportMode.append);
+  });
+
   group('LogbookPoolBloc', () {
     late FakeLogbookPoolRepository repository;
     late FakeJsonFilePicker filePicker;
+    late LogbookPoolRepository repositoryOverride;
 
     setUp(() {
       repository = FakeLogbookPoolRepository();
@@ -140,6 +148,84 @@ void main() {
         expect(filePicker.pickCount, 1);
         expect(bloc.state.importPreview?.parsedCount, 0);
         expect(bloc.state.importPreview?.errors, isNotEmpty);
+      },
+    );
+
+    blocTest<LogbookPoolBloc, LogbookManagerState>(
+      'handles empty JSON, mode without preview, clear, null file, '
+      'and out-of-bounds reorder',
+      build: () =>
+          LogbookPoolBloc(repository: repository, filePicker: filePicker),
+      act: (bloc) async {
+        bloc
+          ..add(const LogbookPoolLoadRequested())
+          ..add(const LogbookPoolEntriesReordered(oldIndex: -1, newIndex: 0))
+          ..add(const LogbookPoolImportModeChanged(LogbookImportMode.replace))
+          ..add(const LogbookPoolImportJsonChanged(rawJson: '   '))
+          ..add(const LogbookPoolImportFilePicked())
+          ..add(const LogbookPoolImportCleared());
+      },
+      verify: (bloc) {
+        expect(bloc.state.importPreview, isNull);
+        expect(bloc.state.status, LogbookPoolStatus.loaded);
+      },
+    );
+
+    blocTest<LogbookPoolBloc, LogbookManagerState>(
+      'emits failure when loadEntries throws and surfaces import failure',
+      setUp: () {
+        final mockRepo = _MockLogbookPoolRepository();
+        when(mockRepo.loadEntries).thenThrow(Exception('disk error'));
+        when(() => mockRepo.importFromJson(any(), mode: any(named: 'mode')))
+            .thenAnswer(
+              (_) async => const LogbookImportFailure(
+                errors: [LogbookImportError(message: 'server error')],
+              ),
+            );
+        repositoryOverride = mockRepo;
+      },
+      build: () => LogbookPoolBloc(
+        repository: repositoryOverride,
+        filePicker: filePicker,
+      ),
+      act: (bloc) async {
+        bloc
+          ..add(const LogbookPoolLoadRequested())
+          ..add(
+            const LogbookPoolImportJsonChanged(
+              rawJson:
+                  '[{"activity_log":"A","lesson_learned":"L","obstacles":"O"}]',
+            ),
+          )
+          ..add(const LogbookPoolImportConfirmed());
+      },
+      verify: (bloc) {
+        expect(bloc.state.status, LogbookPoolStatus.failure);
+        expect(bloc.state.importPreview?.errors.first.message, 'server error');
+        expect(
+          const LogbookImportPreview(
+            rawJson: '[]',
+            mode: LogbookImportMode.append,
+            parsedCount: 0,
+            errors: [],
+          ).hashCode,
+          isA<int>(),
+        );
+        expect(
+          const LogbookImportPreview(
+                rawJson: '[]',
+                mode: LogbookImportMode.append,
+                parsedCount: 0,
+                errors: [LogbookImportError(message: 'a')],
+              ) ==
+              const LogbookImportPreview(
+                rawJson: '[]',
+                mode: LogbookImportMode.append,
+                parsedCount: 0,
+                errors: [LogbookImportError(message: 'b')],
+              ),
+          isFalse,
+        );
       },
     );
   });

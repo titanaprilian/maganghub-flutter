@@ -39,3 +39,16 @@ final class WorkmanagerAttendanceScheduler implements AttendanceScheduler {
   Future<void> cancelPeriodicCheck() =>
       _workmanager.cancelByUniqueName(uniqueName);
 }
+
+final class NoopAttendanceScheduler implements AttendanceScheduler {
+  const new();
+
+  @override
+  Future<void> cancelPeriodicCheck() async {}
+
+  @override
+  Future<void> registerPeriodicCheck() async {}
+
+  @override
+  Future<void> syncSchedule({required bool enabled}) async {}
+}

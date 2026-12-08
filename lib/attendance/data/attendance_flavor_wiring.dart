@@ -200,7 +200,7 @@ SettingsRepository buildSettingsRepositoryForFlavor(
           offDays: ScheduleConfig.parseOffDays(defaultFakeProfile.offDays),
         ),
       ),
-      attendanceScheduler: _FakeUiAttendanceScheduler(),
+      attendanceScheduler: const NoopAttendanceScheduler(),
       notificationPermissionRequester: FakeNotificationPermissionRequester(),
       batteryOptimizationLauncher: FakeBatteryOptimizationLauncher(),
     );
@@ -228,17 +228,6 @@ SettingsRepository buildSettingsRepositoryForFlavor(
     ),
     profileApiClient: realClient,
   );
-}
-
-final class _FakeUiAttendanceScheduler implements AttendanceScheduler {
-  @override
-  Future<void> cancelPeriodicCheck() async {}
-
-  @override
-  Future<void> registerPeriodicCheck() async {}
-
-  @override
-  Future<void> syncSchedule({required bool enabled}) async {}
 }
 
 AuthRepository buildAuthRepositoryForFlavor(
